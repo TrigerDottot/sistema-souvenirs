@@ -1,0 +1,440 @@
+{
+  "productos": [
+    {
+      "num_producto": "SOUV-001",
+      "nombre": "Gorra Oficial Crucero Mouse",
+      "categoria": "Accesorios",
+      "precio": 350,
+      "stock": 22,
+      "stock_minimo": 5
+    },
+    {
+      "num_producto": "SOUV-002",
+      "nombre": "Taza Conmemorativa Edición Capitán",
+      "categoria": "Hogar",
+      "precio": 220,
+      "stock": 5,
+      "stock_minimo": 5
+    },
+    {
+      "num_producto": "SOUV-003",
+      "nombre": "Llavero Metálico Ancla Dorada",
+      "categoria": "Recuerdos",
+      "precio": 120,
+      "stock": 43,
+      "stock_minimo": 10
+    },
+    {
+      "num_producto": "SOUV-004",
+      "nombre": "Playera Polo Náutica Blanca (Talla M)",
+      "categoria": "Ropa",
+      "precio": 490,
+      "stock": 9,
+      "stock_minimo": 4
+    },
+    {
+      "num_producto": "SOUV-005",
+      "nombre": "Imán 3D Ruta Caribe Crucero Mouse",
+      "categoria": "Recuerdos",
+      "precio": 95,
+      "stock": 58,
+      "stock_minimo": 15
+    }
+  ],
+  "ventas": [
+    {
+      "folio_venta": "VTA-SOUV-2026-0004",
+      "fecha": "2026-12-12T00:39:29.935Z",
+      "pasajero": "Jose Rordriguez",
+      "cabina": "A-204",
+      "items": [
+        {
+          "num_producto": "SOUV-004",
+          "nombre": "Playera Polo Náutica Blanca (Talla M)",
+          "cantidad": 1,
+          "precio_unitario": 490,
+          "subtotal": 490
+        },
+        {
+          "num_producto": "SOUV-003",
+          "nombre": "Llavero Metálico Ancla Dorada",
+          "cantidad": 1,
+          "precio_unitario": 120,
+          "subtotal": 120
+        },
+        {
+          "num_producto": "SOUV-005",
+          "nombre": "Imán 3D Ruta Caribe Crucero Mouse",
+          "cantidad": 1,
+          "precio_unitario": 95,
+          "subtotal": 95
+        }
+      ],
+      "total": 705,
+      "metodo_pago": "Tarjeta a Bordo (Crucero Mouse)",
+      "estado": "COMPLETADA"
+    },
+    {
+      "folio_venta": "VTA-SOUV-2026-0003",
+      "fecha": "2026-12-12T00:05:49.276Z",
+      "pasajero": "Jose Rodriguez",
+      "cabina": "A-204",
+      "items": [
+        {
+          "num_producto": "SOUV-005",
+          "nombre": "Imán 3D Ruta Caribe Crucero Mouse",
+          "cantidad": 1,
+          "precio_unitario": 95,
+          "subtotal": 95
+        },
+        {
+          "num_producto": "SOUV-002",
+          "nombre": "Taza Conmemorativa Edición Capitán",
+          "cantidad": 1,
+          "precio_unitario": 220,
+          "subtotal": 220
+        },
+        {
+          "num_producto": "SOUV-001",
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1,
+          "precio_unitario": 350,
+          "subtotal": 350
+        },
+        {
+          "num_producto": "SOUV-004",
+          "nombre": "Playera Polo Náutica Blanca (Talla M)",
+          "cantidad": 1,
+          "precio_unitario": 490,
+          "subtotal": 490
+        }
+      ],
+      "total": 1155,
+      "metodo_pago": "Tarjeta a Bordo (Crucero Mouse)",
+      "estado": "COMPLETADA"
+    },
+    {
+      "folio_venta": "VTA-SOUV-2026-0002",
+      "fecha": "2026-12-11T23:34:05.529Z",
+      "pasajero": "Jairo Sauceda",
+      "cabina": "A-204",
+      "items": [
+        {
+          "num_producto": "SOUV-002",
+          "nombre": "Taza Conmemorativa Edición Capitán",
+          "cantidad": 2,
+          "precio_unitario": 220,
+          "subtotal": 440
+        },
+        {
+          "num_producto": "SOUV-001",
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1,
+          "precio_unitario": 350,
+          "subtotal": 350
+        },
+        {
+          "num_producto": "SOUV-003",
+          "nombre": "Llavero Metálico Ancla Dorada",
+          "cantidad": 1,
+          "precio_unitario": 120,
+          "subtotal": 120
+        },
+        {
+          "num_producto": "SOUV-004",
+          "nombre": "Playera Polo Náutica Blanca (Talla M)",
+          "cantidad": 1,
+          "precio_unitario": 490,
+          "subtotal": 490
+        }
+      ],
+      "total": 1400,
+      "metodo_pago": "Tarjeta a Bordo (Crucero Mouse)",
+      "estado": "COMPLETADA"
+    },
+    {
+      "folio_venta": "VTA-SOUV-2026-0001",
+      "fecha": "2026-12-01T18:15:00.000Z",
+      "pasajero": "Jairo Sauceda",
+      "cabina": "B-412",
+      "items": [
+        {
+          "num_producto": "SOUV-001",
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1,
+          "precio_unitario": 350,
+          "subtotal": 350
+        }
+      ],
+      "total": 350,
+      "metodo_pago": "Tarjeta a Bordo",
+      "estado": "COMPLETADA"
+    }
+  ],
+  "tickets_atn": [
+    {
+      "No_Ticket_Seguimiento": "TK-000532",
+      "ID_Cliente": "100245",
+      "NombreArea": "SOUV",
+      "DescripcionSituacion": "Artículo conmemorativo entregado con defecto y cobro duplicado en tienda",
+      "estado_local": "PENDIENTE_RESPUESTA",
+      "fecha_recepcion": "2026-12-02T10:00:00.000Z",
+      "respuesta_souvenirs": null
+    }
+  ],
+  "comprobantes_e1": [
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797035975147",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:39:34 p.m.",
+      "titular": "Brayanwood Alvarado",
+      "tarjetaEnlazada": "**** **** **** 3334",
+      "comercioDestino": "CTA-0012",
+      "monto": 705,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-8784",
+        "edoTr": "APROBADO",
+        "Monto": 705,
+        "Fecha": "2026-12-12T00:39:37.000Z",
+        "folio_comprobante": "TB001-20261212-1688"
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797035862531",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:37:42 p.m.",
+      "titular": "Jose Rordriguez",
+      "tarjetaEnlazada": "**** **** **** 3335",
+      "comercioDestino": "CTA-0012",
+      "monto": 1000,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-4384",
+        "edoTr": "RECHAZADO",
+        "Monto": 1000,
+        "Fecha": "2026-12-12T00:37:44.000Z",
+        "motivo_rechazo": {
+          "codigo": "SALDO_INSUFICIENTE",
+          "descripcion": "El saldo disponible es menor al monto solicitado"
+        }
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797035846743",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:37:26 p.m.",
+      "titular": "Brayanwood Alvarado",
+      "tarjetaEnlazada": "**** **** **** 3334",
+      "comercioDestino": "CTA-0012",
+      "monto": 1000,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-4888",
+        "edoTr": "APROBADO",
+        "Monto": 1000,
+        "Fecha": "2026-12-12T00:37:28.000Z",
+        "folio_comprobante": "TB001-20261212-4114"
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797035835401",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:37:14 p.m.",
+      "titular": "Brayanwood Alvarado",
+      "tarjetaEnlazada": "**** **** **** 3334",
+      "comercioDestino": "CTA-0012",
+      "monto": 350,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-7348",
+        "edoTr": "APROBADO",
+        "Monto": 350,
+        "Fecha": "2026-12-12T00:37:17.000Z",
+        "folio_comprobante": "TB001-20261212-9662"
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797035045935",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:24:05 p.m.",
+      "titular": "Jose Rordriguez",
+      "tarjetaEnlazada": "**** **** **** 3335",
+      "comercioDestino": "CTA-0012",
+      "monto": 350,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-7162",
+        "edoTr": "RECHAZADO",
+        "Monto": 350,
+        "Fecha": "2026-12-12T00:24:07.000Z",
+        "motivo_rechazo": {
+          "codigo": "SALDO_INSUFICIENTE",
+          "descripcion": "El saldo disponible es menor al monto solicitado"
+        }
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797035022105",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:23:41 p.m.",
+      "titular": "Jose Rordriguez",
+      "tarjetaEnlazada": "**** **** **** 3335",
+      "comercioDestino": "CTA-0012",
+      "monto": 350,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-6446",
+        "edoTr": "APROBADO",
+        "Monto": 350,
+        "Fecha": "2026-12-12T00:23:44.000Z",
+        "folio_comprobante": "TB001-20261212-9234"
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797034511510",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:15:11 p.m.",
+      "titular": "Jose Rordriguez",
+      "tarjetaEnlazada": "**** **** **** 3335",
+      "comercioDestino": "CTA-0012",
+      "monto": 700,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-8177",
+        "edoTr": "RECHAZADO",
+        "Monto": 700,
+        "Fecha": "2026-12-12T00:15:13.000Z",
+        "motivo_rechazo": {
+          "codigo": "SALDO_INSUFICIENTE",
+          "descripcion": "El saldo disponible es menor al monto solicitado"
+        }
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797034314047",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:11:53 p.m.",
+      "titular": "Jose Rodriguez",
+      "tarjetaEnlazada": "**** **** **** 3335",
+      "comercioDestino": "CTA-0012",
+      "monto": 350,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-2129",
+        "edoTr": "RECHAZADO",
+        "Monto": 350,
+        "Fecha": "2026-12-12T00:11:56.000Z",
+        "motivo_rechazo": {
+          "codigo": "TITULAR_NO_COINCIDE",
+          "descripcion": "El nombre del titular no coincide con el registrado"
+        }
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797034237272",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:10:37 p.m.",
+      "titular": "Jairo Sauceda",
+      "tarjetaEnlazada": "**** **** **** 3336",
+      "comercioDestino": "CTA-0012",
+      "monto": 350,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-4772",
+        "edoTr": "RECHAZADO",
+        "Monto": 350,
+        "Fecha": "2026-12-12T00:10:39.000Z",
+        "motivo_rechazo": {
+          "codigo": "TITULAR_NO_COINCIDE",
+          "descripcion": "El nombre del titular no coincide con el registrado"
+        }
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797034098007",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:08:17 p.m.",
+      "titular": "Jairo Sauceda",
+      "tarjetaEnlazada": "**** **** **** 3336",
+      "comercioDestino": "CTA-0012",
+      "monto": 350,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-5644",
+        "edoTr": "RECHAZADO",
+        "Monto": 350,
+        "Fecha": "2026-12-12T00:08:20.000Z",
+        "motivo_rechazo": {
+          "codigo": "TITULAR_NO_COINCIDE",
+          "descripcion": "El nombre del titular no coincide con el registrado"
+        }
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797034089521",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:08:09 p.m.",
+      "titular": "Jairo Sauceda",
+      "tarjetaEnlazada": "**** **** **** 3336",
+      "comercioDestino": "CTA-0012",
+      "monto": 1155,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-1569",
+        "edoTr": "RECHAZADO",
+        "Monto": 1155,
+        "Fecha": "2026-12-12T00:08:11.000Z",
+        "motivo_rechazo": {
+          "codigo": "TITULAR_NO_COINCIDE",
+          "descripcion": "El nombre del titular no coincide con el registrado"
+        }
+      }
+    },
+    {
+      "aprobado": false,
+      "estatus": "TRANSACCIÓN RECHAZADA POR EL BANCO",
+      "folio": "TRX-1797033990551",
+      "folioComprobante": null,
+      "fechaHora": "11/12/2026, 5:06:29 p.m.",
+      "titular": "Jose Rodriguez",
+      "tarjetaEnlazada": "**** **** **** 3335",
+      "comercioDestino": "CTA-0012",
+      "monto": 1155,
+      "motivo": "Fondos insuficientes o tarjeta inválida.",
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261212-8316",
+        "edoTr": "RECHAZADO",
+        "Monto": 1155,
+        "Fecha": "2026-12-12T00:06:32.000Z",
+        "motivo_rechazo": {
+          "codigo": "TITULAR_NO_COINCIDE",
+          "descripcion": "El nombre del titular no coincide con el registrado"
+        }
+      }
+    }
+  ],
+  "solicitudes_inventario_e4": []
+}

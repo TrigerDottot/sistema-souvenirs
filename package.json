@@ -1,0 +1,13 @@
+{
+  "name": "equipo12-souvenirs-con-atencion-clientes",
+  "version": "1.2.0",
+  "description": "POS Venta de Souvenirs (E12) con Módulo Bidireccional de Atención a Clientes (E6 - TICKET_ATN)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}

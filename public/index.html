@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda de Souvenirs — CRUCERO MOUSE (Equipo 12)</title>
+  <style>
+    :root {
+      --bg: #eef3f8;
+      --nav: #0f172a;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --green: #10b981;
+      --green-dark: #059669;
+      --blue: #2563eb;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    /* HEADER */
+    header {
+      background: var(--nav);
+      color: #fff;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge-souv {
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 { margin: 0; font-size: 17px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
+    .status-pill { font-size: 13px; color: #34d399; font-weight: 600; }
+
+    /* CONTAINER & TABS */
+    .container { max-width: 1220px; margin: 24px auto; padding: 0 20px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .tab-btn {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active { background: var(--nav); color: #fff; }
+    .pill-count {
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .vista { display: none; }
+    .vista.active { display: block; }
+
+    /* KPIs */
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .kpi-card {
+      background: var(--card);
+      padding: 18px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 28px; font-weight: 800; margin-top: 6px; color: var(--text); }
+
+    /* LAYOUTS */
+    .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+    .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .grid-2, .grid-2-eq { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .panel h2 { margin: 0 0 4px; font-size: 18px; }
+    .panel .sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+
+    /* PRODUCT CARDS */
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .prod-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+    .prod-code { font-size: 11px; font-weight: 700; color: var(--blue); }
+    .prod-name { font-weight: 700; font-size: 14px; margin: 4px 0 10px; }
+    .prod-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .prod-price { font-size: 17px; font-weight: 800; color: var(--green-dark); }
+    .prod-stock { font-size: 11px; background: #e2e8f0; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+
+    /* FORMS & BUTTONS */
+    label { display: block; font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; margin: 12px 0 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 75px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-dark { background: var(--nav); color: #fff; width: 100%; }
+    .btn-green { background: var(--green); color: #fff; width: 100%; padding: 12px; font-size: 14px; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    /* CART */
+    .cart-box { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 16px 0; padding: 12px 0; min-height: 70px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 13px; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 800; margin-bottom: 14px; }
+
+    /* TABLES */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+
+    /* BADGES */
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .b-ok { background: #dcfce7; color: #166534; }
+    .b-warn { background: #fef3c7; color: #92400e; }
+    .b-err { background: #fee2e2; color: #991b1b; }
+    .b-info { background: #dbeafe; color: #1e40af; }
+
+    /* RECEIPT & MODAL */
+    .receipt {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+    .receipt-line { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px dotted #e2e8f0; }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.6);
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 22px; }
+    canvas#canvasFirma {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      background: #f8fafc;
+      width: 100%;
+      height: 150px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="badge-souv">SOUV</div>
+    <div>
+      <h1>Tienda de Souvenirs — CRUCERO MOUSE</h1>
+      <p>Sistema Operativo a Bordo (Equipo 12)</p>
+    </div>
+  </div>
+  <div class="status-pill">● Servicio Souvenir En Línea</div>
+</header>
+
+<div class="container">
+  <!-- NAVEGACIÓN DE LOS 4 MÓDULOS -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-pos" onclick="cambiarVista('pos')">1. Punto de Venta (POS)</button>
+    <button class="tab-btn" id="tab-for01" onclick="cambiarVista('for01')">2. Comprobante Bankhillo (FOR01 → E1)</button>
+    <button class="tab-btn" id="tab-inv" onclick="cambiarVista('inv')">3. Inventario Bodega (E4 · Área #5)</button>
+    <button class="tab-btn" id="tab-atn" onclick="cambiarVista('atn')">
+      4. Atención a Clientes (Quejas E6)
+      <span class="pill-count" id="badgeTickets">0</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 1: PUNTO DE VENTA (POS)                                         -->
+  <!-- ===================================================================== -->
+  <section id="vista-pos" class="vista active">
+    <div class="kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Ventas Realizadas</div>
+        <div class="kpi-value" id="kpiVentas">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ingresos Totales</div>
+        <div class="kpi-value" id="kpiIngresos">$0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Artículos en Catálogo</div>
+        <div class="kpi-value" id="kpiProductos">0</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h2>Catálogo de Souvenirs a Bordo</h2>
+        <p class="sub">Selecciona los artículos para agregarlos al carrito de venta</p>
+        <div class="prod-grid" id="gridProductos"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Registro de Venta (Caja POS)</h2>
+        <p class="sub">Completa los datos del pasajero para procesar el cobro</p>
+
+        <div class="row-2">
+          <div>
+            <label>Nombre del Pasajero</label>
+            <input id="posPasajero" value="Jose Rodriguez" placeholder="Ej. Jose Rodriguez" />
+          </div>
+          <div>
+            <label>Número de Cabina</label>
+            <input id="posCabina" value="A-204" placeholder="Ej. A-204" />
+          </div>
+        </div>
+
+        <label>Método de Pago</label>
+        <select id="posMetodo">
+          <option value="Tarjeta a Bordo (Crucero Mouse)">Tarjeta a Bordo (Crucero Mouse)</option>
+          <option value="Tarjeta Bancaria Bankhillo">Tarjeta Bancaria Bankhillo</option>
+        </select>
+
+        <div class="cart-box" id="carritoLista">
+          <p style="color:#94a3b8;text-align:center;font-size:13px;margin:18px 0;">Carrito vacío. Agrega artículos desde el catálogo.</p>
+        </div>
+
+        <div class="total-row">
+          <span>Total a Pagar:</span>
+          <span id="posTotal">$0.00</span>
+        </div>
+
+        <button class="btn btn-green" onclick="registrarVentaPOS()">Confirmar y Registrar Venta</button>
+
+        <div id="resultadoVentaPOS" style="margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px;">
+      <h2>Bitácora de Ventas Registradas</h2>
+      <p class="sub">Historial local de operaciones en tienda (base_datos_souvenirs.json)</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Folio</th>
+            <th>Pasajero</th>
+            <th>Cabina</th>
+            <th>Artículos</th>
+            <th>Total</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tablaVentas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 2: COMPROBANTE FOR01 -> EQUIPO 1 (BANKHILLO)                    -->
+  <!-- ===================================================================== -->
+  <section id="vista-for01" class="vista">
+    <div class="grid-2-eq">
+      <div class="panel">
+        <h2>Emisión de Comprobante (FOR01 → Equipo 1)</h2>
+        <p class="sub">Envío de transacción bancaria hacia Bankhillo (DATOS_TRANS)</p>
+
+        <label>Endpoint Destino (Equipo 1)</label>
+        <input id="e1Url" value="https://separation-easier-numerous-guidance.trycloudflare.com/DATOS_TRANS" />
+
+<label>Tarjeta de Prueba (Selector Rápido Bankhillo)</label>
+        <select id="e1SelectorTarjeta" onchange="seleccionarTarjetaPruebaE1()">
+          <option value="brayan">Brayanwood Alvarado — 4509 •••• 3334 (Saldo Correcto / Límite: $100,000.00 MXN)</option>
+          <option value="jose">Jose Rordriguez — 4509 •••• 3335 (Saldo Insuficiente / Límite: $500.00 MXN)</option>
+          <option value="jairo">Jairo Sauceda — 4509 •••• 3336 (Saldo Correcto / Límite: $100,000.00 MXN)</option>
+          <option value="carlos">Carlos Munoz — 4509 •••• 9046 (Saldo Insuficiente / Límite: $500.00 MXN)</option>
+          <option value="manual">-- Ingresar otra tarjeta manualmente --</option>
+        </select>
+
+        <div class="row-2">
+          <div>
+            <label>Número de Tarjeta *</label>
+            <input id="e1Tarjeta" value="4509111122223334" maxlength="19" />
+          </div>
+          <div>
+            <label>CVV *</label>
+            <input id="e1Cvv" value="321" maxlength="4" />
+          </div>
+        </div>
+
+        <label>Nombre Completo del Titular *</label>
+        <input id="e1Nombre" value="Brayanwood Alvarado" />
+
+
+
+        <div class="row-2">
+          <div>
+            <label>Cuenta Destino Comercio (SOUV) *</label>
+            <input id="e1CuentaDest" value="CTA-0012" />
+          </div>
+          <div>
+            <label>Monto a Cobrar (MXN) *</label>
+            <input id="e1Monto" type="number" step="0.01" value="350.00" />
+          </div>
+        </div>
+
+        <button class="btn btn-green" style="margin-top:16px;" onclick="enviarComprobanteE1()">
+          Enviar Solicitud de Cargo a Bankhillo
+        </button>
+      </div>
+
+      <div class="panel">
+        <h2>Recibo Digital de Transacción (TB001)</h2>
+        <p class="sub">Respuesta oficial devuelta por el sistema emisor de Equipo 1</p>
+        <div id="reciboE1Container">
+          <p style="color:#64748b;font-size:13px;">Aún no se ha procesado ninguna transacción en esta sesión. Completa el formulario y envía el cargo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 3: INVENTARIO DE BODEGA -> EQUIPO 4 (PR004 / id_area: 5)        -->
+  <!-- ===================================================================== -->
+  <section id="vista-inv" class="vista">
+    <div class="panel" style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2>Inventario y Reabastecimiento — Bodega General (Equipo 4)</h2>
+        <p class="sub" style="margin:0;">Área asignada: <strong>Venta de Souvenir (SOUV · id_area: 5)</strong></p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span id="estadoSaludE4" class="badge b-warn">Verificando conexión con stracklab.dev...</span>
+        <button class="btn btn-outline btn-sm" onclick="cargarModuloInventarioE4()">Actualizar</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h2>Catálogo Disponible en Bodega (CATALOGO_INV)</h2>
+        <p class="sub">Selecciona productos y cantidades para solicitar surtido a tienda</p>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Stock Bodega</th>
+              <th>Solicitar</th>
+            </tr>
+          </thead>
+          <tbody id="tablaCatalogoE4"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Carrito de Solicitud a Almacén (COMPRA_INV)</h2>
+        <p class="sub">Pedido que se enviará bajo el identificador <strong>id_area: 5 (SOUV)</strong></p>
+        <div id="listaPedidoE4" class="cart-box">
+          <p style="color:#94a3b8;text-align:center;font-size:13px;">Agrega productos desde el catálogo de bodega.</p>
+        </div>
+        <button class="btn btn-blue" style="width:100%;" onclick="enviarSolicitudLoteE4()">
+          Enviar Solicitud de Reabastecimiento a E4
+        </button>
+        <div id="msgSolicitudE4" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px;">
+      <h2>Mis Solicitudes y Firmas de Recepción (FR004-01)</h2>
+      <p class="sub">Cuando Equipo 4 marque la solicitud como <strong>SURTIDA</strong>, firma digitalmente de recibido</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Folio</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Fecha Pedido</th>
+            <th>Estado</th>
+            <th>Firma FR004-01</th>
+          </tr>
+        </thead>
+        <tbody id="tablaSolicitudesE4"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 4: ATENCIÓN A CLIENTES -> EQUIPO 6 (QUEJAS BIDIRECCIONAL)       -->
+  <!-- ===================================================================== -->
+  <section id="vista-atn" class="vista">
+    <div class="grid-2-eq">
+      <div class="panel">
+        <h2>Tickets Recibidos desde Atención a Clientes (E6)</h2>
+        <p class="sub">Inconformidades asignadas al área <strong>SOUV</strong> (POST /api/v1/souv/ticket-atn)</p>
+        <button class="btn btn-outline btn-sm" onclick="cargarTicketsE6()">Refrescar Bandeja</button>
+        <div id="listaTicketsE6" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Responder y Cerrar Ticket hacia Equipo 6</h2>
+        <p class="sub">Envía la resolución oficial de Souvenirs a <code>e6crucero.vercel.app</code></p>
+
+        <label>No. Ticket de Seguimiento *</label>
+        <input id="e6Ticket" placeholder="Ej. TK-000532" />
+
+        <label>ID Cliente *</label>
+        <input id="e6Cliente" placeholder="Ej. 100245" />
+
+        <label>Resolución / Respuesta del Área Souvenirs *</label>
+        <textarea id="e6Descripcion" placeholder="Ej. Se verificó la bitácora de venta y se autoriza reposición / resolución del caso."></textarea>
+
+        <button class="btn btn-green" style="margin-top:14px;" onclick="responderTicketE6()">
+          Enviar Resolución a Atención a Clientes (E6)
+        </button>
+        <div id="msgRespuestaE6" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL DE FIRMA DIGITAL FR004-01 -->
+<div class="modal-backdrop" id="modalFirma">
+  <div class="modal-card">
+    <h3 style="margin:0 0 6px;">Firma Digital de Recepción (FR004-01)</h3>
+    <p style="font-size:13px;color:#64748b;margin:0 0 12px;">Folio de Solicitud: <strong id="firmaFolioLabel"></strong></p>
+
+    <label>Nombre de Quien Recibe en Tienda *</label>
+    <input id="firmaNombreInput" value="Encargado Souvenirs E12" />
+
+    <label>Firma Autógrafa (Dibuja con el mouse o dedo) *</label>
+    <canvas id="canvasFirma" width="410" height="150"></canvas>
+
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-outline" onclick="limpiarCanvasFirma()">Limpiar</button>
+      <button class="btn btn-outline" onclick="cerrarModalFirma()">Cancelar</button>
+      <button class="btn btn-green" onclick="confirmarFirmaE4()">Confirmar y Firmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let catalogoPOS = [];
+  let carritoPOS = [];
+  let pedidoE4 = [];
+  let folioFirmaActual = null;
+
+  // --- NAVEGACIÓN ---
+  function cambiarVista(vista) {
+    document.querySelectorAll('.vista').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(`vista-${vista}`).classList.add('active');
+    document.getElementById(`tab-${vista}`).classList.add('active');
+
+    if (vista === 'inv') cargarModuloInventarioE4();
+    if (vista === 'atn') cargarTicketsE6();
+  }
+
+  // --- MÓDULO 1: POS ---
+  async function cargarPOS() {
+    const [resProd, resVentas] = await Promise.all([
+      fetch('/api/souvenirs/productos').then(r => r.json()),
+      fetch('/api/souvenirs/ventas').then(r => r.json())
+    ]);
+    catalogoPOS = resProd.productos || [];
+    document.getElementById('kpiProductos').textContent = catalogoPOS.length;
+    document.getElementById('kpiVentas').textContent = resVentas.total_operaciones || 0;
+    document.getElementById('kpiIngresos').textContent = `$${Number(resVentas.ingresos_totales || 0).toFixed(2)}`;
+
+    const grid = document.getElementById('gridProductos');
+    grid.innerHTML = catalogoPOS.map(p => `
+      <div class="prod-card">
+        <div>
+          <div class="prod-code">${p.num_producto} · ${p.categoria}</div>
+          <div class="prod-name">${p.nombre}</div>
+        </div>
+        <div>
+          <div class="prod-meta">
+            <span class="prod-price">$${Number(p.precio).toFixed(2)}</span>
+            <span class="prod-stock">Stock: ${p.stock}</span>
+          </div>
+          <button class="btn btn-dark" onclick="agregarAlCarrito('${p.num_producto}')" ${p.stock <= 0 ? 'disabled' : ''}>
+            + Agregar al carrito
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    const tbody = document.getElementById('tablaVentas');
+    tbody.innerHTML = (resVentas.ventas || []).map(v => `
+      <tr>
+        <td><strong>${v.folio_venta}</strong></td>
+        <td>${v.pasajero}</td>
+        <td>${v.cabina}</td>
+        <td>${v.items.map(i => `${i.cantidad}x ${i.nombre}`).join(', ')}</td>
+        <td><strong>$${Number(v.total).toFixed(2)}</strong></td>
+        <td>
+          <button class="btn btn-blue btn-sm" onclick="irAComprobanteDesdeVenta('${v.pasajero.replace(/'/g, '')}', ${v.total})">
+            Cobrar FOR01 →
+          </button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function agregarAlCarrito(numProducto) {
+    const prod = catalogoPOS.find(p => p.num_producto === numProducto);
+    if (!prod) return;
+    const existente = carritoPOS.find(i => i.num_producto === numProducto);
+    if (existente) {
+      if (existente.cantidad < prod.stock) existente.cantidad++;
+    } else {
+      carritoPOS.push({ num_producto: prod.num_producto, nombre: prod.nombre, precio: prod.precio, cantidad: 1 });
+    }
+    renderCarrito();
+  }
+
+  function quitarDelCarrito(numProducto) {
+    carritoPOS = carritoPOS.filter(i => i.num_producto !== numProducto);
+    renderCarrito();
+  }
+
+  function renderCarrito() {
+    const box = document.getElementById('carritoLista');
+    if (carritoPOS.length === 0) {
+      box.innerHTML = `<p style="color:#94a3b8;text-align:center;font-size:13px;margin:18px 0;">Carrito vacío. Agrega artículos desde el catálogo.</p>`;
+      document.getElementById('posTotal').textContent = '$0.00';
+      return;
+    }
+    let total = 0;
+    box.innerHTML = carritoPOS.map(i => {
+      const sub = i.precio * i.cantidad;
+      total += sub;
+      return `
+        <div class="cart-item">
+          <div><strong>${i.cantidad}x</strong> ${i.nombre}</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span>$${sub.toFixed(2)}</span>
+            <button class="btn btn-outline btn-sm" onclick="quitarDelCarrito('${i.num_producto}')">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('posTotal').textContent = `$${total.toFixed(2)}`;
+  }
+
+  async function registrarVentaPOS() {
+    const pasajero = document.getElementById('posPasajero').value.trim();
+    const cabina = document.getElementById('posCabina').value.trim();
+    const metodo_pago = document.getElementById('posMetodo').value;
+    if (!pasajero || !cabina || carritoPOS.length === 0) {
+      alert('Completa pasajero, cabina y agrega al menos un artículo.');
+      return;
+    }
+    const res = await fetch('/api/souvenirs/ventas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pasajero, cabina, metodo_pago, items: carritoPOS })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error || 'Error al registrar venta');
+      return;
+    }
+    document.getElementById('resultadoVentaPOS').innerHTML = `
+      <div class="receipt">
+        <span class="badge b-ok">VENTA REGISTRADA: ${data.venta.folio_venta}</span>
+        <p style="font-size:13px;margin:8px 0;">Pasajero: <strong>${data.venta.pasajero}</strong> (${data.venta.cabina}) · Total: <strong>$${data.venta.total.toFixed(2)}</strong></p>
+        <button class="btn btn-blue btn-sm" onclick="irAComprobanteDesdeVenta('${data.venta.pasajero.replace(/'/g, '')}', ${data.venta.total})">
+          Generar Comprobante FOR01 (Equipo 1) →
+        </button>
+      </div>
+    `;
+    carritoPOS = [];
+    renderCarrito();
+    cargarPOS();
+  }
+
+  // --- MÓDULO 2: BANKHILLO (FOR01) ---
+const TARJETAS_PRUEBA_E1 = {
+    brayan: { numTarjeta: '4509111122223334', CVV: '321', nomCompleto: 'Brayanwood Alvarado' },
+    jose: { numTarjeta: '4509111122223335', CVV: '654', nomCompleto: 'Jose Rordriguez' },
+    jairo: { numTarjeta: '4509111122223336', CVV: '912', nomCompleto: 'Jairo Sauceda' },
+    carlos: { numTarjeta: '4509136992239046', CVV: '650', nomCompleto: 'Carlos Munoz' }
+  };
+
+  function seleccionarTarjetaPruebaE1() {
+    const sel = document.getElementById('e1SelectorTarjeta').value;
+    const datos = TARJETAS_PRUEBA_E1[sel];
+    if (!datos) {
+      document.getElementById('e1Tarjeta').value = '';
+      document.getElementById('e1Cvv').value = '';
+      document.getElementById('e1Nombre').value = '';
+      return;
+    }
+    document.getElementById('e1Tarjeta').value = datos.numTarjeta;
+    document.getElementById('e1Cvv').value = datos.CVV;
+    document.getElementById('e1Nombre').value = datos.nomCompleto;
+  }
+  function irAComprobanteDesdeVenta(nombre, monto) {
+    const n = String(nombre || '').trim().toLowerCase();
+    if (n.includes('jose')) {
+      document.getElementById('e1SelectorTarjeta').value = 'jose';
+      seleccionarTarjetaPruebaE1();
+    } else if (n.includes('brayan')) {
+      document.getElementById('e1SelectorTarjeta').value = 'brayan';
+      seleccionarTarjetaPruebaE1();
+    } else if (n.includes('carlos')) {
+      document.getElementById('e1SelectorTarjeta').value = 'carlos';
+      seleccionarTarjetaPruebaE1();
+    } else if (n.includes('jairo')) {
+      document.getElementById('e1SelectorTarjeta').value = 'jairo';
+      seleccionarTarjetaPruebaE1();
+    } else {
+      document.getElementById('e1SelectorTarjeta').value = 'manual';
+      document.getElementById('e1Nombre').value = nombre;
+    }
+    document.getElementById('e1Monto').value = Number(monto).toFixed(2);
+    cambiarVista('for01');
+  }
+
+  async function enviarComprobanteE1() {
+    const payload = {
+      urlDestino: document.getElementById('e1Url').value.trim(),
+      numTarjeta: document.getElementById('e1Tarjeta').value.trim(),
+      nomCompleto: document.getElementById('e1Nombre').value.trim(),
+      CVV: document.getElementById('e1Cvv').value.trim(),
+      ctaDest: document.getElementById('e1CuentaDest').value.trim(),
+      Monto: Number(document.getElementById('e1Monto').value)
+    };
+    const cont = document.getElementById('reciboE1Container');
+    cont.innerHTML = `<p style="font-size:13px;color:#2563eb;">Procesando transacción con Bankhillo...</p>`;
+
+    const res = await fetch('/api/souvenirs/enviar-comprobante-e1', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const c = await res.json();
+    cont.innerHTML = `
+      <div class="receipt">
+        <div style="margin-bottom:10px;">
+          <span class="badge ${c.aprobado ? 'b-ok' : 'b-err'}">${c.estatus}</span>
+        </div>
+        <div class="receipt-line"><span>Folio Transacción:</span><strong>${c.folio}</strong></div>
+        ${c.folioComprobante ? `<div class="receipt-line"><span>Comprobante Banco:</span><strong>${c.folioComprobante}</strong></div>` : ''}
+        <div class="receipt-line"><span>Fecha / Hora:</span><span>${c.fechaHora}</span></div>
+        <div class="receipt-line"><span>Titular:</span><span>${c.titular}</span></div>
+        <div class="receipt-line"><span>Tarjeta:</span><span>${c.tarjetaEnlazada}</span></div>
+        <div class="receipt-line"><span>Comercio Destino:</span><span>${c.comercioDestino}</span></div>
+        <div class="receipt-line"><span>Monto:</span><strong>$${Number(c.monto).toFixed(2)} MXN</strong></div>
+        ${c.motivo ? `<p style="color:#b91c1c;font-size:12px;margin-top:10px;"><strong>Motivo:</strong> ${c.motivo}</p>` : ''}
+      </div>
+    `;
+  }
+
+  // --- MÓDULO 3: INVENTARIO EQUIPO 4 ---
+  async function cargarModuloInventarioE4() {
+    const saludEl = document.getElementById('estadoSaludE4');
+    try {
+      const rSalud = await fetch('/api/souvenirs/e4/salud');
+      if (rSalud.ok) {
+        saludEl.className = 'badge b-ok';
+        saludEl.textContent = '● Conectado a stracklab.dev (Área #5)';
+      } else {
+        saludEl.className = 'badge b-err';
+        saludEl.textContent = '● Error de conexión E4';
+      }
+    } catch {
+      saludEl.className = 'badge b-err';
+      saludEl.textContent = '● API E4 fuera de línea';
+    }
+
+    try {
+      const rCat = await fetch('/api/souvenirs/e4/catalogo');
+      const dataCat = await rCat.json();
+      const lista = Array.isArray(dataCat) ? dataCat : (dataCat.productos || dataCat.catalogo || []);
+      document.getElementById('tablaCatalogoE4').innerHTML = lista.map(item => `
+        <tr>
+          <td><strong>#${item.num_producto}</strong></td>
+          <td>${item.nombre || item.nombre_producto}</td>
+          <td>${item.stock ?? item.existencia ?? '-'}</td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <input type="number" id="cantE4_${item.num_producto}" value="5" min="1" style="width:65px;padding:5px;" />
+              <button class="btn btn-dark btn-sm" onclick="agregarPedidoE4(${item.num_producto}, '${String(item.nombre || item.nombre_producto).replace(/'/g, '')}')">
+                + Pedir
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    } catch {
+      document.getElementById('tablaCatalogoE4').innerHTML = `<tr><td colspan="4">No se pudo cargar el catálogo.</td></tr>`;
+    }
+
+    cargarSolicitudesE4();
+  }
+
+  function agregarPedidoE4(numProducto, nombre) {
+    const cant = Number(document.getElementById(`cantE4_${numProducto}`).value || 1);
+    if (cant <= 0) return;
+    const ex = pedidoE4.find(x => x.num_producto === numProducto);
+    if (ex) ex.cantidad += cant;
+    else pedidoE4.push({ num_producto: numProducto, nombre, cantidad: cant });
+    renderPedidoE4();
+  }
+
+  function renderPedidoE4() {
+    const box = document.getElementById('listaPedidoE4');
+    if (pedidoE4.length === 0) {
+      box.innerHTML = `<p style="color:#94a3b8;text-align:center;font-size:13px;">Agrega productos desde el catálogo de bodega.</p>`;
+      return;
+    }
+    box.innerHTML = pedidoE4.map((p, idx) => `
+      <div class="cart-item">
+        <span><strong>#${p.num_producto}</strong> ${p.nombre} — <strong>${p.cantidad} uds.</strong></span>
+        <button class="btn btn-outline btn-sm" onclick="pedidoE4.splice(${idx},1);renderPedidoE4()">✕</button>
+      </div>
+    `).join('');
+  }
+
+  async function enviarSolicitudLoteE4() {
+    if (pedidoE4.length === 0) {
+      alert('Agrega al menos un producto al pedido.');
+      return;
+    }
+    const res = await fetch('/api/souvenirs/e4/solicitudes-lote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: pedidoE4 })
+    });
+    const data = await res.json();
+    const msg = document.getElementById('msgSolicitudE4');
+    if (res.ok) {
+      msg.innerHTML = `<span class="badge b-ok">Solicitud enviada (${data.enviadas.length} producto(s))</span>`;
+      pedidoE4 = [];
+      renderPedidoE4();
+      cargarSolicitudesE4();
+    } else {
+      msg.innerHTML = `<span class="badge b-err">${data.error || 'Error al solicitar'}</span>`;
+    }
+  }
+
+  async function cargarSolicitudesE4() {
+    try {
+      const r = await fetch('/api/souvenirs/e4/solicitudes');
+      const data = await r.json();
+      const lista = Array.isArray(data) ? data : (data.solicitudes || []);
+      document.getElementById('tablaSolicitudesE4').innerHTML = lista.map(s => {
+        const folio = s.id_solicitud || s.folio_pedido;
+        const estado = String(s.estado || '').toUpperCase();
+        const puedeFirmar = estado === 'SURTIDA' && !(s.orden_salida && s.orden_salida.fecha_firma);
+        return `
+          <tr>
+            <td><strong>#${folio}</strong></td>
+            <td>${s.nombre_producto || `Producto #${s.num_producto}`}</td>
+            <td>${s.cantidad}</td>
+            <td>${s.fecha_solicitud || s.fecha_pedido || '-'}</td>
+            <td><span class="badge ${estado === 'SURTIDA' || estado === 'FIRMADA' ? 'b-ok' : 'b-warn'}">${estado}</span></td>
+            <td>
+              ${puedeFirmar
+                ? `<button class="btn btn-green btn-sm" onclick="abrirModalFirma('${folio}')">Firmar Recibido</button>`
+                : (s.orden_salida && s.orden_salida.fecha_firma ? `<span class="badge b-info">Firmada (${s.orden_salida.fecha_firma})</span>` : '—')}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    } catch {
+      document.getElementById('tablaSolicitudesE4').innerHTML = `<tr><td colspan="6">Error al consultar solicitudes.</td></tr>`;
+    }
+  }
+
+  // --- CANVAS FIRMA FR004-01 ---
+  const canvas = document.getElementById('canvasFirma');
+  const ctx = canvas.getContext('2d');
+  let dibujando = false;
+
+  function posCanvas(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }
+  canvas.addEventListener('mousedown', e => { dibujando = true; const p = posCanvas(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+  canvas.addEventListener('mousemove', e => { if (!dibujando) return; const p = posCanvas(e); ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+  canvas.addEventListener('mouseup', () => dibujando = false);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); dibujando = true; const p = posCanvas(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!dibujando) return; const p = posCanvas(e); ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+  canvas.addEventListener('touchend', () => dibujando = false);
+
+  function limpiarCanvasFirma() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  function abrirModalFirma(folio) {
+    folioFirmaActual = folio;
+    document.getElementById('firmaFolioLabel').textContent = `#${folio}`;
+    limpiarCanvasFirma();
+    document.getElementById('modalFirma').classList.add('open');
+  }
+  function cerrarModalFirma() { document.getElementById('modalFirma').classList.remove('open'); }
+
+  async function confirmarFirmaE4() {
+    const nombre_firmante = document.getElementById('firmaNombreInput').value.trim();
+    const firma_digital = canvas.toDataURL('image/png');
+    if (!nombre_firmante) { alert('Escribe el nombre del firmante.'); return; }
+
+    const res = await fetch(`/api/souvenirs/e4/solicitudes/${folioFirmaActual}/firma`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre_firmante, firma_digital })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      cerrarModalFirma();
+      cargarSolicitudesE4();
+      alert('Orden de salida FR004-01 firmada correctamente.');
+    } else {
+      alert(data.error || 'No se pudo registrar la firma');
+    }
+  }
+
+  // --- MÓDULO 4: ATENCIÓN A CLIENTES (E6) ---
+  async function cargarTicketsE6() {
+    const r = await fetch('/api/souvenirs/tickets-atn');
+    const data = await r.json();
+    const tickets = data.tickets || [];
+    document.getElementById('badgeTickets').textContent = tickets.length;
+
+    const cont = document.getElementById('listaTicketsE6');
+    if (tickets.length === 0) {
+      cont.innerHTML = `<p style="color:#64748b;font-size:13px;">No hay tickets recibidos aún.</p>`;
+      return;
+    }
+    cont.innerHTML = tickets.map(t => `
+      <div class="prod-card" style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${t.No_Ticket_Seguimiento} · Cliente: ${t.ID_Cliente}</strong>
+          <span class="badge ${t.Estado_Ticket === 'Cerrada' ? 'b-ok' : 'b-warn'}">${t.Estado_Ticket}</span>
+        </div>
+        <p style="font-size:13px;margin:8px 0;">${t.DescripcionSituacion}</p>
+        <button class="btn btn-blue btn-sm" onclick="seleccionarTicketParaResponder('${t.No_Ticket_Seguimiento}', '${t.ID_Cliente}')">
+          Seleccionar para Responder →
+        </button>
+      </div>
+    `).join('');
+  }
+
+  function seleccionarTicketParaResponder(ticket, cliente) {
+    document.getElementById('e6Ticket').value = ticket;
+    document.getElementById('e6Cliente').value = cliente;
+  }
+
+  async function responderTicketE6() {
+    const No_Ticket_Seguimiento = document.getElementById('e6Ticket').value.trim();
+    const ID_Cliente = document.getElementById('e6Cliente').value.trim();
+    const DescripcionSituacion = document.getElementById('e6Descripcion').value.trim();
+    if (!No_Ticket_Seguimiento || !ID_Cliente || !DescripcionSituacion) {
+      alert('Completa todos los campos del ticket.');
+      return;
+    }
+    const res = await fetch('/api/souvenirs/responder-ticket-atn', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ No_Ticket_Seguimiento, ID_Cliente, DescripcionSituacion })
+    });
+    const data = await res.json();
+    const msg = document.getElementById('msgRespuestaE6');
+    if (res.ok) {
+      msg.innerHTML = `<span class="badge b-ok">Respuesta enviada a E6 (HTTP ${data.http_status})</span>`;
+      cargarTicketsE6();
+    } else {
+      msg.innerHTML = `<span class="badge b-err">${data.error || 'Error al responder a E6'}</span>`;
+    }
+  }
+
+  // Inicializar al abrir
+  cargarPOS();
+  cargarTicketsE6();
+</script>
+</body>
+</html>
