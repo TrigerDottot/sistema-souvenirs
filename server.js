@@ -186,7 +186,7 @@ const dataBanco = await respBanco.json().catch(() => ({}));
       respuesta_cruda_e1: dataBanco
     };
 
-    const db = leerBD();
+    const db = leerBD();  
     db.comprobantes_e1.unshift(comprobante);
     guardarBD(db);
 
