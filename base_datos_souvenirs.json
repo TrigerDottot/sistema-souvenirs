@@ -67,13 +67,73 @@
   "solicitudes_inventario_e4": [],
   "tickets_atn": [
     {
+      "No_Ticket_Seguimiento": "TK-360853",
+      "ID_Cliente": "84766",
+      "NombreArea": "SOUV",
+      "DescripcionSituacion": "[EVIDENCIA RESOLUCIÓN FINAL - Queja Falsa] Cliente: queja con datos del cleitne | Área (SOUV): queja falsa, se solicitaron los errores de los datos | Resolución: Queja dictaminada como Falsa tras revisar ambas descripciones. Se informa digitalmente al cli",
+      "estado_local": "IMPROCEDENTE",
+      "fecha_recepcion": "2026-12-14T05:17:09.060Z",
+      "respuesta_souvenirs": null,
+      "dictamen_oficial": {
+        "idQueja": "TK-360853",
+        "pasajero": "Jairo Sauceda",
+        "motivoQueja": "[EVIDENCIA RESOLUCIÓN FINAL - Queja Falsa] Cliente: queja con datos del cleitne | Área (SOUV): queja falsa, se solicitaron los errores de los datos | Resolución: Queja dictaminada como Falsa tras revisar ambas descripciones. Se informa digitalmente al cli",
+        "estatusFinal": "IMPROCEDENTE",
+        "fechaResolucion": "2026-12-14 05:22:04",
+        "evidenciaConsultada": {
+          "ordenSalidaBodega": "FR004-01-001 — Mercancía recibida íntegra y sin defectos (Encargado Tienda Souvenirs — Firma Digital de Conformidad)",
+          "comprobantePagoBanco": "TB001-VERIFICADO — Pagado por Jairo Sauceda ($350.00 MXN)",
+          "bitacoraEntregaMostrador": "FR003-0001 — Artículos revisados en mostrador — Íntegros y sin defectos."
+        },
+        "conclusionOficial": "Se comprueba mediante la bitácora interna de ventas (FR003), el comprobante de pago bancario (TB001) y la orden de salida firmada de conformidad (FR004-01) que los artículos se entregaron íntegros y sin defectos al pasajero; por lo tanto, la queja es improcedente."
+      }
+    },
+    {
+      "No_Ticket_Seguimiento": "TK-000035",
+      "ID_Cliente": "23",
+      "NombreArea": "SOUV",
+      "DescripcionSituacion": "queja de prueba sin datos del cliente",
+      "estado_local": "IMPROCEDENTE",
+      "fecha_recepcion": "2026-12-14T05:03:48.361Z",
+      "respuesta_souvenirs": null,
+      "dictamen_oficial": {
+        "idQueja": "TK-000035",
+        "pasajero": "Jairo Sauceda",
+        "motivoQueja": "queja de prueba sin datos del cliente",
+        "estatusFinal": "IMPROCEDENTE",
+        "fechaResolucion": "2026-12-14 05:06:32",
+        "evidenciaConsultada": {
+          "ordenSalidaBodega": "FR004-01-001 — Mercancía recibida íntegra y sin defectos (Encargado Tienda Souvenirs — Firma Digital de Conformidad)",
+          "comprobantePagoBanco": "TB001-VERIFICADO — Pagado por Jairo Sauceda ($350.00 MXN)",
+          "bitacoraEntregaMostrador": "FR003-0001 — Artículos revisados en mostrador — Íntegros y sin defectos."
+        },
+        "conclusionOficial": "Se comprueba mediante la bitácora interna de ventas (FR003), el comprobante de pago bancario (TB001) y la orden de salida firmada de conformidad (FR004-01) que los artículos se entregaron íntegros y sin defectos al pasajero; por lo tanto, la queja es improcedente."
+      }
+    },
+    {
       "No_Ticket_Seguimiento": "FR06-1",
       "ID_Cliente": "Brayanwood Alvarado",
       "NombreArea": "SOUV",
       "DescripcionSituacion": "Una de las tazas se la vendieron despostillada",
-      "estado_local": "PENDIENTE_RESPUESTA",
+      "estado_local": "RESPONDIDO_A_E6",
       "fecha_recepcion": "2026-12-14T03:43:19.116Z",
-      "respuesta_souvenirs": null
+      "respuesta_souvenirs": {
+        "fecha_envio": "2026-12-14T05:05:25.888Z",
+        "http_status": 200,
+        "payload_enviado": {
+          "No_Ticket_Seguimiento": "FR06-1",
+          "ID_Cliente": "Brayanwood Alvarado",
+          "NombreArea": "Souvenirs",
+          "DescripcionSituacion": "Se verifico la queja, el producto fue reemplazado"
+        },
+        "respuesta_e6": {
+          "No_Ticket_Seguimiento": "FR06-1",
+          "idSeguimientoInterno": 61,
+          "Estado_Ticket": "Abierto",
+          "tipo": "queja",
+          "estado": "Respuesta recibida en Atención a Clientes (Equipo 6)"
+        }
+      }
     }
   ]
 }

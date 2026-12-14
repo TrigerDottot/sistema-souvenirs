@@ -397,7 +397,7 @@ app.post('/api/souvenirs/e4/solicitudes/:folio/firma', async (req, res) => {
 // 4. INTEGRACIÓN BIDIRECCIONAL CON ATENCIÓN A CLIENTES (PASOS 12 Y 13 -> FR06-1)
 // =========================================================================
 app.post('/api/v1/souv/ticket-atn', (req, res) => {
-  const { No_Ticket_Seguimiento, ID_Cliente, NombreArea, DescripcionSituacion } = req.body;
+  const { No_Ticket_Seguimiento, ID_Cliente, NombreArea, DescripcionSituacion, Estado, estado } = req.body;
 
   if (
     !No_Ticket_Seguimiento || typeof No_Ticket_Seguimiento !== 'string' ||
@@ -410,18 +410,29 @@ app.post('/api/v1/souv/ticket-atn', (req, res) => {
       title: 'Datos de entrada inválidos',
       status: 422,
       code: 'DATOS_ENTRADA_INVALIDOS',
-      detail: 'Uno o más campos de la solicitud no cumplen con el esquema del contrato (No_Ticket_Seguimiento, ID_Cliente, NombreArea, DescripcionSituacion).',
+      detail: 'Uno o más campos de la solicitud no cumplen con el esquema del contrato.',
       traceId: `SOUV-REQ-${Math.random().toString(16).substring(2, 10).toUpperCase()}`
     });
   }
 
+  // Detectar si viene como CERRADA o ABIERTA
+    const estadoRecibido = String(req.body.Estado || req.body.estado || '').trim().toUpperCase();
+    const esCerrada = estadoRecibido.includes('CERRAD') ||
+      estadoRecibido.includes('RESUELT') ||
+      DescripcionSituacion.toUpperCase().includes('RESOLUCIÓN FINAL');
+
+    const estadoNormalizado = esCerrada ? 'CERRADA' : 'ABIERTA';
+
   const db = leerBD();
   const nuevoTicket = {
+    Estado: estadoNormalizado,
+    estado_local: estadoNormalizado,
     No_Ticket_Seguimiento: No_Ticket_Seguimiento.trim(),
     ID_Cliente: ID_Cliente.trim(),
     NombreArea: NombreArea.trim(),
     DescripcionSituacion: DescripcionSituacion.trim(),
-    estado_local: 'PENDIENTE_RESPUESTA',
+    Estado: estadoNormalizado,
+    estado_local: estadoNormalizado,
     fecha_recepcion: new Date().toISOString(),
     respuesta_souvenirs: null
   };
@@ -439,7 +450,8 @@ app.post('/api/v1/souv/ticket-atn', (req, res) => {
     mensaje: 'Queja registrada correctamente en el área de Souvenirs',
     No_Ticket_Seguimiento: nuevoTicket.No_Ticket_Seguimiento,
     ID_Cliente: nuevoTicket.ID_Cliente,
-    NombreArea: 'SOUV'
+    NombreArea: 'SOUV',
+    Estado: estadoNormalizado
   });
 });
 

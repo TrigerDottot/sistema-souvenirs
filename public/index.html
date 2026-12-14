@@ -743,6 +743,7 @@ const TARJETAS_PRUEBA_E1 = {
         saludEl.className = 'badge b-ok';
         saludEl.textContent = '● Conectado ';
       } else {
+
         saludEl.className = 'badge b-err';
         saludEl.textContent = '● Error de conexión E4';
       }
@@ -899,30 +900,53 @@ const TARJETAS_PRUEBA_E1 = {
   }
 
   // --- MÓDULO 4: ATENCIÓN A CLIENTES (E6) ---
-  async function cargarTicketsE6() {
-    const r = await fetch('/api/souvenirs/tickets-atn');
-    const data = await r.json();
-    const tickets = data.tickets || [];
-    document.getElementById('badgeTickets').textContent = tickets.length;
+async function cargarTicketsE6() {
+  const res = await fetch('/api/souvenirs/tickets-atn');
+  const data = await res.json();
+  const tickets = data.tickets || [];
 
-    const cont = document.getElementById('listaTicketsE6');
-    if (tickets.length === 0) {
-      cont.innerHTML = `<p style="color:#64748b;font-size:13px;">No hay tickets recibidos aún.</p>`;
-      return;
-    }
-    cont.innerHTML = tickets.map(t => `
-      <div class="prod-card" style="margin-bottom:10px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>${t.No_Ticket_Seguimiento} · Cliente: ${t.ID_Cliente}</strong>
-          <span class="badge ${t.Estado_Ticket === 'Cerrada' ? 'b-ok' : 'b-warn'}">${t.Estado_Ticket}</span>
+  // Actualizar el contador rojo de la pestaña 4 (solo los abiertos)
+  const abiertos = tickets.filter(t => {
+    const est = String(t.Estado || t.estado || t.estado_local || '').toUpperCase();
+    const desc = String(t.DescripcionSituacion || '').toUpperCase();
+    return !est.includes('CERRAD') && !est.includes('RESPONDID') && !est.includes('IMPROCEDENTE') && !desc.includes('RESOLUCIÓN FINAL');
+  });
+  document.getElementById('badgeTickets').textContent = abiertos.length;
+
+  const cont = document.getElementById('listaTicketsE6');
+  if (tickets.length === 0) {
+    cont.innerHTML = `<p style="color:#64748b;font-size:13px;">No hay tickets recibidos aún.</p>`;
+    return;
+  }
+
+  cont.innerHTML = tickets.map(t => {
+    const estRaw = String(t.Estado || t.estado || t.estado_local || '').toUpperCase();
+    const descRaw = String(t.DescripcionSituacion || '').toUpperCase();
+
+    const estaCerrada = estRaw.includes('CERRAD') ||
+      estRaw.includes('RESPONDID') ||
+      estRaw.includes('IMPROCEDENTE') ||
+      descRaw.includes('RESOLUCIÓN FINAL');
+
+  const etiquetaEstado = estaCerrada ? 'CERRADA' : 'ABIERTA';
+  const claseBadge = estaCerrada ? 'b-err' : 'b-ok';
+
+    return `
+      <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:12px; background:#f8fafc;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:15px;">${t.No_Ticket_Seguimiento} · Cliente: ${t.ID_Cliente}</strong>
+          <span class="badge ${claseBadge}">${etiquetaEstado}</span>
         </div>
-        <p style="font-size:13px;margin:8px 0;">${t.DescripcionSituacion}</p>
-        <button class="btn btn-blue btn-sm" onclick="seleccionarTicketParaResponder('${t.No_Ticket_Seguimiento}', '${t.ID_Cliente}')">
+        <p style="font-size:13px; color:#334155; margin:0 0 12px; line-height:1.45;">
+          ${t.DescripcionSituacion}
+        </p>
+        <button class="btn btn-blue" style="width:100%;" onclick="seleccionarTicketParaResponder('${t.No_Ticket_Seguimiento}', '${t.ID_Cliente}')">
           Seleccionar para Responder →
         </button>
       </div>
-    `).join('');
-  }
+    `;
+  }).join('');
+}
 
   function seleccionarTicketParaResponder(ticket, cliente) {
     document.getElementById('e6Ticket').value = ticket;
