@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tienda de Souvenirs — CRUCERO MOUSE (Equipo 12)</title>
+  <!-- En el <head> -->
+<title>Tienda Souvenirs</title>
+
+<!-- En el encabezado superior -->
+
   <style>
     :root {
       --bg: #eef3f8;
@@ -203,21 +207,20 @@
   <div class="brand">
     <div class="badge-souv">SOUV</div>
     <div>
-      <h1>Tienda de Souvenirs — CRUCERO MOUSE</h1>
-      <p>Sistema Operativo a Bordo (Equipo 12)</p>
+      <h1>Tienda de Souvenirs </h1>
     </div>
   </div>
-  <div class="status-pill">● Servicio Souvenir En Línea</div>
+  <div class="status-pill">● Souvenir En Línea</div>
 </header>
 
 <div class="container">
   <!-- NAVEGACIÓN DE LOS 4 MÓDULOS -->
   <div class="tabs">
-    <button class="tab-btn active" id="tab-pos" onclick="cambiarVista('pos')">1. Punto de Venta (POS)</button>
-    <button class="tab-btn" id="tab-for01" onclick="cambiarVista('for01')">2. Comprobante Bankhillo (FOR01 → E1)</button>
-    <button class="tab-btn" id="tab-inv" onclick="cambiarVista('inv')">3. Inventario Bodega (E4 · Área #5)</button>
+    <button class="tab-btn active" id="tab-pos" onclick="cambiarVista('pos')">1. Punto de Venta</button>
+    <button class="tab-btn" id="tab-for01" onclick="cambiarVista('for01')">2. Comprobante Bankhillo</button>
+    <button class="tab-btn" id="tab-inv" onclick="cambiarVista('inv')">3. Inventario Bodega</button>
     <button class="tab-btn" id="tab-atn" onclick="cambiarVista('atn')">
-      4. Atención a Clientes (Quejas E6)
+      4. Atención a Clientes
       <span class="pill-count" id="badgeTickets">0</span>
     </button>
   </div>
@@ -249,7 +252,7 @@
       </div>
 
       <div class="panel">
-        <h2>Registro de Venta (Caja POS)</h2>
+        <h2>Registro de Venta</h2>
         <p class="sub">Completa los datos del pasajero para procesar el cobro</p>
 
         <div class="row-2">
@@ -265,7 +268,7 @@
 
         <label>Método de Pago</label>
         <select id="posMetodo">
-          <option value="Tarjeta a Bordo (Crucero Mouse)">Tarjeta a Bordo (Crucero Mouse)</option>
+          <option value="Tarjeta a Bordo (Crucero Mouse)">Tarjeta a Bordo</option>
           <option value="Tarjeta Bancaria Bankhillo">Tarjeta Bancaria Bankhillo</option>
         </select>
 
@@ -286,7 +289,6 @@
 
     <div class="panel" style="margin-top:20px;">
       <h2>Bitácora de Ventas Registradas</h2>
-      <p class="sub">Historial local de operaciones en tienda (base_datos_souvenirs.json)</p>
       <table>
         <thead>
           <tr>
@@ -309,13 +311,13 @@
   <section id="vista-for01" class="vista">
     <div class="grid-2-eq">
       <div class="panel">
-        <h2>Emisión de Comprobante (FOR01 → Equipo 1)</h2>
-        <p class="sub">Envío de transacción bancaria hacia Bankhillo (DATOS_TRANS)</p>
+        <h2>Emisión de Comprobante</h2>
+        <p class="sub">Envío de transacción bancaria hacia Bankhillo</p>
 
-        <label>Endpoint Destino (Equipo 1)</label>
-        <input id="e1Url" value="https://separation-easier-numerous-guidance.trycloudflare.com/DATOS_TRANS" />
+        <label>Endpoint Destino</label>
+        <input id="e1Url" value="https://occupations-houston-magazines-friendship.trycloudflare.com/DATOS_TRANS" />
 
-<label>Tarjeta de Prueba (Selector Rápido Bankhillo)</label>
+<label>Tarjeta de Prueba</label>
         <select id="e1SelectorTarjeta" onchange="seleccionarTarjetaPruebaE1()">
           <option value="brayan">Brayanwood Alvarado — 4509 •••• 3334 (Saldo Correcto / Límite: $100,000.00 MXN)</option>
           <option value="jose">Jose Rordriguez — 4509 •••• 3335 (Saldo Insuficiente / Límite: $500.00 MXN)</option>
@@ -342,11 +344,11 @@
 
         <div class="row-2">
           <div>
-            <label>Cuenta Destino Comercio (SOUV) *</label>
+            <label>Cuenta Destino Comercio *</label>
             <input id="e1CuentaDest" value="CTA-0012" />
           </div>
           <div>
-            <label>Monto a Cobrar (MXN) *</label>
+            <label>Monto a Cobrar *</label>
             <input id="e1Monto" type="number" step="0.01" value="350.00" />
           </div>
         </div>
@@ -357,8 +359,7 @@
       </div>
 
       <div class="panel">
-        <h2>Recibo Digital de Transacción (TB001)</h2>
-        <p class="sub">Respuesta oficial devuelta por el sistema emisor de Equipo 1</p>
+        <h2>Recibo Digital de Transacción </h2>
         <div id="reciboE1Container">
           <p style="color:#64748b;font-size:13px;">Aún no se ha procesado ninguna transacción en esta sesión. Completa el formulario y envía el cargo.</p>
         </div>
@@ -372,18 +373,18 @@
   <section id="vista-inv" class="vista">
     <div class="panel" style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
       <div>
-        <h2>Inventario y Reabastecimiento — Bodega General (Equipo 4)</h2>
-        <p class="sub" style="margin:0;">Área asignada: <strong>Venta de Souvenir (SOUV · id_area: 5)</strong></p>
+        <h2>Inventario y Reabastecimiento — Bodega General</h2>
+        <p class="sub" style="margin:0;">Área asignada: <strong>Venta de Souvenir</strong></p>
       </div>
       <div style="display:flex; gap:10px; align-items:center;">
-        <span id="estadoSaludE4" class="badge b-warn">Verificando conexión con stracklab.dev...</span>
+        <span id="estadoSaludE4" class="badge b-warn">Verificando conexión...</span>
         <button class="btn btn-outline btn-sm" onclick="cargarModuloInventarioE4()">Actualizar</button>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="panel">
-        <h2>Catálogo Disponible en Bodega (CATALOGO_INV)</h2>
+        <h2>Catálogo Disponible en Bodega</h2>
         <p class="sub">Selecciona productos y cantidades para solicitar surtido a tienda</p>
         <table>
           <thead>
@@ -399,20 +400,20 @@
       </div>
 
       <div class="panel">
-        <h2>Carrito de Solicitud a Almacén (COMPRA_INV)</h2>
-        <p class="sub">Pedido que se enviará bajo el identificador <strong>id_area: 5 (SOUV)</strong></p>
+        <h2>Carrito de Solicitud a Almacén</h2>
+        <p class="sub">Pedido que se enviará bajo el identificador <strong>id_area: 5</strong></p>
         <div id="listaPedidoE4" class="cart-box">
           <p style="color:#94a3b8;text-align:center;font-size:13px;">Agrega productos desde el catálogo de bodega.</p>
         </div>
         <button class="btn btn-blue" style="width:100%;" onclick="enviarSolicitudLoteE4()">
-          Enviar Solicitud de Reabastecimiento a E4
+          Enviar Solicitud de Reabastecimiento
         </button>
         <div id="msgSolicitudE4" style="margin-top:12px;"></div>
       </div>
     </div>
 
     <div class="panel" style="margin-top:20px;">
-      <h2>Mis Solicitudes y Firmas de Recepción (FR004-01)</h2>
+      <h2>Mis Solicitudes y Firmas de Recepción</h2>
       <p class="sub">Cuando Equipo 4 marque la solicitud como <strong>SURTIDA</strong>, firma digitalmente de recibido</p>
       <table>
         <thead>
@@ -436,15 +437,13 @@
   <section id="vista-atn" class="vista">
     <div class="grid-2-eq">
       <div class="panel">
-        <h2>Tickets Recibidos desde Atención a Clientes (E6)</h2>
-        <p class="sub">Inconformidades asignadas al área <strong>SOUV</strong> (POST /api/v1/souv/ticket-atn)</p>
+        <h2>Tickets Recibidos desde Atención a Clientes</h2>
         <button class="btn btn-outline btn-sm" onclick="cargarTicketsE6()">Refrescar Bandeja</button>
         <div id="listaTicketsE6" style="margin-top:14px;"></div>
       </div>
 
       <div class="panel">
-        <h2>Responder y Cerrar Ticket hacia Equipo 6</h2>
-        <p class="sub">Envía la resolución oficial de Souvenirs a <code>e6crucero.vercel.app</code></p>
+        <h2>Responder y Cerrar Ticket </h2>
 
         <label>No. Ticket de Seguimiento *</label>
         <input id="e6Ticket" placeholder="Ej. TK-000532" />
@@ -456,24 +455,56 @@
         <textarea id="e6Descripcion" placeholder="Ej. Se verificó la bitácora de venta y se autoriza reposición / resolución del caso."></textarea>
 
         <button class="btn btn-green" style="margin-top:14px;" onclick="responderTicketE6()">
-          Enviar Resolución a Atención a Clientes (E6)
+          Enviar Resolución a Atención a Clientes
         </button>
         <div id="msgRespuestaE6" style="margin-top:12px;"></div>
       </div>
     </div>
   </section>
 </div>
+<!-- MÓDULO DE EVIDENCIA Y RESOLUCIÓN DE QUEJAS (PASO 72) -->
+<div class="card" style="margin-top: 20px; border-left: 5px solid #0f766e;">
+  <h3>🔍 Bitácora de Ventas, Órdenes de Salida y Dictamen de Quejas </h3>
+  <p style="font-size: 0.9rem; color: #475569;">
+    Consulta cruzada de <strong>Órdenes de Salida </strong>, <strong>Comprobantes Bancarios </strong> y <strong>Bitácora de Entrega en Mostrador</strong> para resolver quejas.
+  </p>
+
+  <button type="button" onclick="cargarEvidenciaAuditoria()" style="background:#0f766e; color:white; margin-bottom:12px;">
+    Cargar Bitácora, Comprobantes y Órdenes de Salida
+  </button>
+
+  <div id="contenedorEvidencia" style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:14px; font-size:0.88rem;">
+    <em>Presiona el botón superior para auditar los registros de recepción y venta...</em>
+  </div>
+
+  <div class="row-2">
+    <div>
+      <label>Folio de Queja a Resolver</label>
+      <input id="auditIdQueja" value="TKT-E6-001 (Reclamo: Taza rota)" />
+    </div>
+    <div>
+      <label>Folio de Venta en Bitácora</label>
+      <input id="auditFolioVenta" value="VTA-SOUV-1042" />
+    </div>
+  </div>
+
+  <button type="button" onclick="emitirDictamenQueja()" style="background:#b91c1c; color:white; margin-top:10px;">
+    ⚖️ Dictaminar Queja como IMPROCEDENTE 
+  </button>
+
+  <div id="resultadoDictamen" style="margin-top:12px;"></div>
+</div>
 
 <!-- MODAL DE FIRMA DIGITAL FR004-01 -->
 <div class="modal-backdrop" id="modalFirma">
   <div class="modal-card">
-    <h3 style="margin:0 0 6px;">Firma Digital de Recepción (FR004-01)</h3>
+    <h3 style="margin:0 0 6px;">Firma Digital de Recepción </h3>
     <p style="font-size:13px;color:#64748b;margin:0 0 12px;">Folio de Solicitud: <strong id="firmaFolioLabel"></strong></p>
 
     <label>Nombre de Quien Recibe en Tienda *</label>
     <input id="firmaNombreInput" value="Encargado Souvenirs E12" />
 
-    <label>Firma Autógrafa (Dibuja con el mouse o dedo) *</label>
+    <label>Firma Autógrafa *</label>
     <canvas id="canvasFirma" width="410" height="150"></canvas>
 
     <div style="display:flex; gap:10px; margin-top:14px;">
@@ -485,6 +516,10 @@
 </div>
 
 <script>
+  // Elimina cualquier texto entre paréntesis como (E1), (FOR01), (Talla M), etc.
+function limpiarTexto(texto) {
+  return String(texto || '').replace(/\s*\([^)]*\)/g, '').trim();
+}
   let catalogoPOS = [];
   let carritoPOS = [];
   let pedidoE4 = [];
@@ -516,8 +551,8 @@
     grid.innerHTML = catalogoPOS.map(p => `
       <div class="prod-card">
         <div>
-          <div class="prod-code">${p.num_producto} · ${p.categoria}</div>
-          <div class="prod-name">${p.nombre}</div>
+        <div style="color:#2563eb; font-size:0.78rem; font-weight:600; margin-bottom:4px;">${p.categoria}</div>
+        <div style="font-weight:700; font-size:0.95rem; margin-bottom:8px;">${limpiarTexto(p.nombre)}</div>
         </div>
         <div>
           <div class="prod-meta">
@@ -706,7 +741,7 @@ const TARJETAS_PRUEBA_E1 = {
       const rSalud = await fetch('/api/souvenirs/e4/salud');
       if (rSalud.ok) {
         saludEl.className = 'badge b-ok';
-        saludEl.textContent = '● Conectado a stracklab.dev (Área #5)';
+        saludEl.textContent = '● Conectado ';
       } else {
         saludEl.className = 'badge b-err';
         saludEl.textContent = '● Error de conexión E4';
@@ -920,6 +955,60 @@ const TARJETAS_PRUEBA_E1 = {
   // Inicializar al abrir
   cargarPOS();
   cargarTicketsE6();
+
+  async function cargarEvidenciaAuditoria() {
+    const r = await fetch('/api/souvenirs/auditoria-evidencia');
+    const data = await r.json();
+    const o = data.ordenesSalida[0];
+    const v = data.bitacoraVentas[0];
+
+    document.getElementById('contenedorEvidencia').innerHTML = `
+      <div style="margin-bottom:8px;">
+        <strong>1. Orden de Salida Firmada (Recepción desde Bodega E4):</strong><br>
+        Folio: <code>${o.folioOrden}</code> | Producto: ${o.producto}<br>
+        Estado al recibir en tienda: <span style="color:#15803d; font-weight:bold;">${o.estadoFisico}</span><br>
+        Conformidad: ${o.firmadoPor}
+      </div>
+      <hr style="border:0; border-top:1px solid #e2e8f0; margin:8px 0;">
+      <div style="margin-bottom:8px;">
+        <strong>2. Comprobante de Pago Registrado (Bankhillo E1):</strong><br>
+        Folio Comprobante: <code>${v.folioComprobantePago}</code> | Titular: ${v.pasajero} | Monto: $${v.monto.toFixed(2)} MXN
+      </div>
+      <hr style="border:0; border-top:1px solid #e2e8f0; margin:8px 0;">
+      <div>
+        <strong>3. Bitácora Interna de Ventas (Inspección al entregar al pasajero):</strong><br>
+        Venta: <code>${v.folioVenta}</code> (${v.fechaVenta})<br>
+        Registro de entrega: <span style="color:#15803d; font-weight:bold;">${v.checklistEntrega}</span>
+      </div>
+    `;
+  }
+
+  async function emitirDictamenQueja() {
+    const idQueja = document.getElementById('auditIdQueja').value;
+    const folioVenta = document.getElementById('auditFolioVenta').value;
+
+    const r = await fetch('/api/souvenirs/dictaminar-queja', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idQueja, folioVenta })
+    });
+    const data = await r.json();
+    const res = data.resolucion;
+
+    document.getElementById('resultadoDictamen').innerHTML = `
+      <div style="background:#fef2f2; border:1px solid #ef4444; padding:12px; border-radius:8px; font-size:0.9rem;">
+        <strong style="color:#b91c1c; font-size:1rem;">DICTAMEN OFICIAL: ${res.estatusFinal}</strong><br>
+        <strong>Queja:</strong> ${res.idQueja} | <strong>Fecha:</strong> ${res.fechaResolucion}<br><br>
+        <strong>Evidencias validadas:</strong>
+        <ul style="margin:6px 0 8px 18px;">
+          <li><strong>Orden de Salida:</strong> ${res.evidenciaConsultada.ordenSalidaBodega}</li>
+          <li><strong>Comprobante de Pago:</strong> ${res.evidenciaConsultada.comprobantePagoBanco}</li>
+          <li><strong>Bitácora de Venta:</strong> ${res.evidenciaConsultada.bitacoraEntregaMostrador}</li>
+        </ul>
+        <strong>Resolución:</strong> ${res.conclusionOficial}
+      </div>
+    `;
+  }
 </script>
 </body>
 </html>

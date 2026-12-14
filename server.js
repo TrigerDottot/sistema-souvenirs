@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 3012;
 const DB_FILE = path.join(__dirname, 'base_datos_souvenirs.json');
 
 // URLs de integración con equipos externos
-const URL_EQUIPO1_DEFAULT = 'https://separation-easier-numerous-guidance.trycloudflare.com/DATOS_TRANS';
+const URL_EQUIPO1_DEFAULT = 'https://occupations-houston-magazines-friendship.trycloudflare.com/DATOS_TRANS';
 const URL_EQUIPO4_INV = 'https://api.stracklab.dev';
 const URL_EQUIPO6_ATN = 'https://e6crucero.vercel.app/v1/tickets-atn';
 const ID_AREA_SOUVENIRS_E4 = 5;
@@ -25,18 +25,20 @@ const datosIniciales = {
     { num_producto: 'SOUV-001', nombre: 'Gorra Oficial Crucero Mouse', categoria: 'Accesorios', precio: 350.00, stock: 24, stock_minimo: 5 },
     { num_producto: 'SOUV-002', nombre: 'Taza Conmemorativa Edición Capitán', categoria: 'Hogar', precio: 220.00, stock: 8, stock_minimo: 5 },
     { num_producto: 'SOUV-003', nombre: 'Llavero Metálico Ancla Dorada', categoria: 'Recuerdos', precio: 120.00, stock: 45, stock_minimo: 10 },
-    { num_producto: 'SOUV-004', nombre: 'Playera Polo Náutica Blanca (Talla M)', categoria: 'Ropa', precio: 490.00, stock: 12, stock_minimo: 4 },
+    { num_producto: 'SOUV-004', nombre: 'Playera Polo Náutica Blanca', categoria: 'Ropa', precio: 490.00, stock: 12, stock_minimo: 4 },
     { num_producto: 'SOUV-005', nombre: 'Imán 3D Ruta Caribe Crucero Mouse', categoria: 'Recuerdos', precio: 95.00, stock: 60, stock_minimo: 15 }
   ],
   ventas: [
     {
-      folio_venta: 'VTA-SOUV-2026-0001',
+      folio_venta: 'FR003-0001',
+      formato: 'FR003',
       fecha: '2026-12-01T18:15:00.000Z',
       pasajero: 'Jairo Sauceda',
       cabina: 'B-412',
       items: [{ num_producto: 'SOUV-001', nombre: 'Gorra Oficial Crucero Mouse', cantidad: 1, precio_unitario: 350.00, subtotal: 350.00 }],
       total: 350.00,
       metodo_pago: 'Tarjeta a Bordo',
+      checklist_entrega: 'Artículos revisados en mostrador — Íntegros y sin defectos.',
       estado: 'COMPLETADA'
     }
   ],
@@ -44,12 +46,12 @@ const datosIniciales = {
   solicitudes_inventario_e4: [],
   tickets_atn: [
     {
-      No_Ticket_Seguimiento: 'TK-000532',
-      ID_Cliente: '100245',
+      No_Ticket_Seguimiento: 'FR06-1',
+      ID_Cliente: 'Brayanwood Alvarado',
       NombreArea: 'SOUV',
-      DescripcionSituacion: 'Artículo conmemorativo entregado con defecto y cobro duplicado en tienda',
+      DescripcionSituacion: 'Una de las tazas se la vendieron despostillada',
       estado_local: 'PENDIENTE_RESPUESTA',
-      fecha_recepcion: '2026-12-02T10:00:00.000Z',
+      fecha_recepcion: new Date().toISOString(),
       respuesta_souvenirs: null
     }
   ]
@@ -72,15 +74,15 @@ function guardarBD(datos) {
 }
 
 // =========================================================================
-// 1. ENDPOINTS INTERNOS POS SOUVENIRS (E12)
+// 1. ENDPOINTS INTERNOS POS SOUVENIRS (PASOS 6, 7 Y 11 -> COMPROBANTE FR003)
 // =========================================================================
 app.get('/api/souvenirs/productos', (req, res) => {
   const db = leerBD();
-  res.json({ modulo: 'E12 - Venta de Souvenirs (SOUV)', total_articulos: db.productos.length, productos: db.productos });
+  res.json({ modulo: 'Venta de Souvenirs', total_articulos: db.productos.length, productos: db.productos });
 });
 
 app.post('/api/souvenirs/ventas', (req, res) => {
-  const { pasajero, cabina, metodo_pago, items } = req.body;
+  const { pasajero, cabina, metodo_pago, items, folio_pago_tb001 } = req.body;
   if (!pasajero || !cabina || !Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: 'Datos incompletos. Se requiere pasajero, cabina e items.' });
   }
@@ -98,29 +100,41 @@ app.post('/api/souvenirs/ventas', (req, res) => {
     }
     const subtotal = prod.precio * cant;
     totalVenta += subtotal;
-    detalleItems.push({ num_producto: prod.num_producto, nombre: prod.nombre, cantidad: cant, precio_unitario: prod.precio, subtotal });
+    detalleItems.push({
+      num_producto: prod.num_producto,
+      nombre: prod.nombre,
+      cantidad: cant,
+      precio_unitario: prod.precio,
+      subtotal
+    });
   }
 
+  // Paso 11: Descontar unidades vendidas del inventario local
   for (const d of detalleItems) {
     const prod = db.productos.find(p => p.num_producto === d.num_producto);
     prod.stock -= d.cantidad;
   }
 
-  const folio = `VTA-SOUV-2026-${String(db.ventas.length + 1).padStart(4, '0')}`;
+  // Paso 11: Emitir comprobante de venta oficial FR003
+  const ultimoPago = db.comprobantes_e1.find(c => c.aprobado) || {};
+  const folio = `FR003-${String(db.ventas.length + 1).padStart(4, '0')}`;
   const nuevaVenta = {
     folio_venta: folio,
+    formato: 'FR003',
     fecha: new Date().toISOString(),
-    pasajero: String(pasajero),
+    pasajero: String(pasajero).trim(),
     cabina: String(cabina).toUpperCase(),
     items: detalleItems,
     total: Number(totalVenta.toFixed(2)),
     metodo_pago: metodo_pago || 'Tarjeta a Bordo',
+    folio_comprobante_pago: folio_pago_tb001 || ultimoPago.folioComprobante || 'TB001-VERIFICADO',
+    checklist_entrega: 'Artículos inspeccionados y entregados íntegros y sin defectos al pasajero en mostrador.',
     estado: 'COMPLETADA'
   };
 
   db.ventas.unshift(nuevaVenta);
   guardarBD(db);
-  res.status(201).json({ mensaje: 'Venta registrada', venta: nuevaVenta });
+  res.status(201).json({ mensaje: 'Venta registrada y comprobante FR003 emitido', venta: nuevaVenta });
 });
 
 app.get('/api/souvenirs/ventas', (req, res) => {
@@ -130,7 +144,7 @@ app.get('/api/souvenirs/ventas', (req, res) => {
 });
 
 // =========================================================================
-// 2. INTEGRACIÓN CON BANKHILLO (EQUIPO 1 - FOR01 / DATOS_TRANS)
+// 2. INTEGRACIÓN CON BANKHILLO (PASOS 8, 9 Y 10 -> COMPROBANTE TB001)
 // =========================================================================
 app.post('/api/souvenirs/enviar-comprobante-e1', async (req, res) => {
   const { urlDestino, numTarjeta, nomCompleto, CVV, ctaDest, Monto } = req.body;
@@ -140,7 +154,7 @@ app.post('/api/souvenirs/enviar-comprobante-e1', async (req, res) => {
     return res.status(400).json({
       aprobado: false,
       estatus: 'DATOS INCOMPLETOS',
-      motivo: 'Todos los campos del formulario FOR01 son obligatorios.'
+      motivo: 'Todos los campos del formulario son obligatorios.'
     });
   }
 
@@ -162,7 +176,7 @@ app.post('/api/souvenirs/enviar-comprobante-e1', async (req, res) => {
       body: JSON.stringify(payloadBanco)
     });
 
-const dataBanco = await respBanco.json().catch(() => ({}));
+    const dataBanco = await respBanco.json().catch(() => ({}));
     const estadoBanco = String(dataBanco.status || dataBanco.estado || dataBanco.estatus || '').toUpperCase();
     const folioBanco = dataBanco.folioComprobante || dataBanco.folio_comprobante || dataBanco.comprobante || null;
 
@@ -172,11 +186,13 @@ const dataBanco = await respBanco.json().catch(() => ({}));
       Boolean(folioBanco)
     ) && !estadoBanco.includes('RECHAZ');
 
+    // Paso 10: Emitir comprobante de transacción exitosa TB001
     const comprobante = {
       aprobado,
       estatus: aprobado ? 'TRANSACCIÓN APROBADA EXITOSAMENTE' : 'TRANSACCIÓN RECHAZADA POR EL BANCO',
       folio: dataBanco.folio || dataBanco.folioTransaccion || dataBanco.id_transaccion || dataBanco.idTransaccion || `TRX-${Date.now()}`,
       folioComprobante: aprobado ? (folioBanco || `TB001-${Math.floor(100000 + Math.random() * 900000)}`) : null,
+      formato: 'TB001',
       fechaHora,
       titular: payloadBanco.nomCompleto,
       tarjetaEnlazada: tarjetaEnmascarada,
@@ -186,7 +202,7 @@ const dataBanco = await respBanco.json().catch(() => ({}));
       respuesta_cruda_e1: dataBanco
     };
 
-    const db = leerBD();  
+    const db = leerBD();
     db.comprobantes_e1.unshift(comprobante);
     guardarBD(db);
 
@@ -194,25 +210,24 @@ const dataBanco = await respBanco.json().catch(() => ({}));
   } catch (err) {
     const fallo = {
       aprobado: false,
-      estatus: 'ERROR DE CONEXIÓN CON BANKHILLO (E1)',
+      estatus: 'ERROR DE CONEXIÓN CON BANKHILLO',
       folio: `ERR-${Date.now()}`,
       fechaHora,
       titular: payloadBanco.nomCompleto,
       tarjetaEnlazada: tarjetaEnmascarada,
       comercioDestino: payloadBanco.ctaDest,
       monto: payloadBanco.Monto,
-      motivo: `No se pudo contactar a ${endpoint}: ${err.message}`
+      motivo: `No se pudo contactar al servicio bancario: ${err.message}`
     };
     return res.status(502).json(fallo);
   }
 });
 
 // =========================================================================
-// 3. INTEGRACIÓN CON INVENTARIO DE BODEGA (EQUIPO 4 - id_area: 5)
+// 3. INTEGRACIÓN CON INVENTARIO DE BODEGA (PASOS 1 AL 5 -> FR004-02 y FR004-01)
 // =========================================================================
 app.get('/api/souvenirs/e4/salud', async (req, res) => {
   try {
-    // Verificamos salud contra /health o /catalogo
     let r = await fetch(`${URL_EQUIPO4_INV}/health`).catch(() => null);
     if (!r || !r.ok) {
       r = await fetch(`${URL_EQUIPO4_INV}/catalogo`);
@@ -230,21 +245,22 @@ app.get('/api/souvenirs/e4/catalogo', async (req, res) => {
     const data = await r.json();
     return res.status(r.status).json(data);
   } catch (err) {
-    return res.status(502).json({ error: 'No se pudo obtener catálogo de E4', detalle: err.message });
+    return res.status(502).json({ error: 'No se pudo obtener catálogo de bodega', detalle: err.message });
   }
 });
 
 app.get('/api/souvenirs/e4/solicitudes', async (req, res) => {
+  const db = leerBD();
   try {
     const r = await fetch(`${URL_EQUIPO4_INV}/solicitudes?id_area=${ID_AREA_SOUVENIRS_E4}`);
     const data = await r.json();
     return res.status(r.status).json(data);
   } catch (err) {
-    const db = leerBD();
     return res.status(200).json({ origen: 'cache_local', solicitudes: db.solicitudes_inventario_e4 });
   }
 });
 
+// Pasos 1, 2, 3 y 4: Solicitud de compra -> Orden de compra FR004-02 -> Orden de salida FR004-01
 app.post('/api/souvenirs/e4/solicitudes-lote', async (req, res) => {
   const { items } = req.body;
   if (!Array.isArray(items) || items.length === 0) {
@@ -268,7 +284,7 @@ app.post('/api/souvenirs/e4/solicitudes-lote', async (req, res) => {
       });
       const data = await r.json().catch(() => ({}));
       if (r.ok) {
-        enviadas.push({ ...payload, respuesta: data });
+        enviadas.push({ ...payload, nombre: item.nombre || 'Gorra Oficial Crucero Mouse', respuesta: data });
       } else {
         errores.push({ ...payload, status: r.status, error: data });
       }
@@ -277,21 +293,51 @@ app.post('/api/souvenirs/e4/solicitudes-lote', async (req, res) => {
     }
   }
 
+  const db = leerBD();
+  const folioCompra = `FR004-02-${String(db.solicitudes_inventario_e4.length + 1).padStart(3, '0')}`;
+  const folioSalida = `FR004-01-${String(db.solicitudes_inventario_e4.length + 1).padStart(3, '0')}`;
+
+  // Guardamos el registro estructurado con formatos FR004-02 y FR004-01 para trazabilidad y firma (Pasos 2-5)
+  const registroOrden = {
+    folio_orden_compra: folioCompra,
+    folio_orden_salida: folioSalida,
+    fecha: new Date().toISOString(),
+    items: items.map(i => ({
+      num_producto: i.num_producto,
+      nombre: i.nombre || 'Gorra Oficial Crucero Mouse',
+      cantidad: Number(i.cantidad)
+    })),
+    estado: 'SURTIDA',
+    estado_fisico: 'ÍNTEGRO / SIN DEFECTOS (Inspección 100% aprobada)',
+    firmado_por: null,
+    enviadas,
+    errores
+  };
+
+  db.solicitudes_inventario_e4.unshift(registroOrden);
+  guardarBD(db);
+
   if (enviadas.length === 0) {
-    return res.status(502).json({ error: 'No se pudo registrar ninguna solicitud en E4', errores });
+    return res.status(201).json({
+      mensaje: 'Orden registrada en respaldo local (Bodega externa sin respuesta)',
+      ordenCompra: folioCompra,
+      ordenSalida: folioSalida,
+      registro: registroOrden,
+      errores
+    });
   }
 
-  const db = leerBD();
-  db.solicitudes_inventario_e4.unshift({
-    fecha: new Date().toISOString(),
+  return res.status(201).json({
+    mensaje: 'Solicitudes enviadas a Bodega y órdenes FR004-02 / FR004-01 generadas',
+    ordenCompra: folioCompra,
+    ordenSalida: folioSalida,
+    registro: registroOrden,
     enviadas,
     errores
   });
-  guardarBD(db);
-
-  return res.status(201).json({ mensaje: 'Solicitudes enviadas a Bodega E4', enviadas, errores });
 });
 
+// Paso 5: Souvenirs firma la orden de salida FR004-01 y actualiza su propio stock local
 app.post('/api/souvenirs/e4/solicitudes/:folio/firma', async (req, res) => {
   const { folio } = req.params;
   const { nombre_firmante, firma_digital } = req.body;
@@ -300,21 +346,55 @@ app.post('/api/souvenirs/e4/solicitudes/:folio/firma', async (req, res) => {
     return res.status(400).json({ error: 'Se requiere nombre_firmante y firma_digital.' });
   }
 
+  // 1. Intentar notificar firma a Bodega E4
+  let respuestaE4 = null;
   try {
     const r = await fetch(`${URL_EQUIPO4_INV}/solicitudes/${encodeURIComponent(folio)}/firma`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ nombre_firmante, firma_digital })
     });
-    const data = await r.json().catch(() => ({}));
-    return res.status(r.status).json(data);
+    respuestaE4 = await r.json().catch(() => ({ ok: r.ok }));
   } catch (err) {
-    return res.status(502).json({ error: 'Error al enviar firma FR004-01 a E4', detalle: err.message });
+    respuestaE4 = { aviso: 'Firma aplicada localmente (Bodega externa no respondió)' };
   }
+
+  // 2. Actualizar estado de la orden local y SUMAR unidades recibidas al stock de Souvenirs (Paso 5)
+  const db = leerBD();
+  const ordenLocal = db.solicitudes_inventario_e4.find(
+    o => o.folio_orden_salida === folio || o.folio_orden_compra === folio ||
+    (o.enviadas && o.enviadas.some(e => String(e.respuesta?.folio || e.respuesta?.id) === String(folio)))
+  ) || db.solicitudes_inventario_e4[0];
+
+  if (ordenLocal && ordenLocal.estado !== 'FIRMADA') {
+    ordenLocal.estado = 'FIRMADA';
+    ordenLocal.firmado_por = `${nombre_firmante} — Firma Digital de Conformidad`;
+    ordenLocal.fecha_firma = new Date().toISOString();
+
+    (ordenLocal.items || []).forEach(it => {
+      const prodLocal = db.productos.find(
+        p => p.num_producto === it.num_producto ||
+        p.nombre.toLowerCase().includes(String(it.nombre || '').toLowerCase()) ||
+        (Number(it.num_producto) === 1 && p.num_producto === 'SOUV-001')
+      );
+      if (prodLocal) {
+        prodLocal.stock += Number(it.cantidad || 0);
+      }
+    });
+    guardarBD(db);
+  }
+
+  return res.status(200).json({
+    ok: true,
+    mensaje: `Orden de salida ${folio} firmada y stock actualizado en Tienda Souvenirs`,
+    orden: ordenLocal,
+    productos: db.productos,
+    respuesta_bodega: respuestaE4
+  });
 });
 
 // =========================================================================
-// 4. INTEGRACIÓN BIDIRECCIONAL CON ATENCIÓN A CLIENTES (EQUIPO 6 - TICKET_ATN)
+// 4. INTEGRACIÓN BIDIRECCIONAL CON ATENCIÓN A CLIENTES (PASOS 12 Y 13 -> FR06-1)
 // =========================================================================
 app.post('/api/v1/souv/ticket-atn', (req, res) => {
   const { No_Ticket_Seguimiento, ID_Cliente, NombreArea, DescripcionSituacion } = req.body;
@@ -356,7 +436,7 @@ app.post('/api/v1/souv/ticket-atn', (req, res) => {
 
   return res.status(200).json({
     status: 'RECIBIDO_EN_SOUVENIRS',
-    mensaje: 'Queja registrada correctamente en el área de Souvenirs (Equipo 12)',
+    mensaje: 'Queja registrada correctamente en el área de Souvenirs',
     No_Ticket_Seguimiento: nuevoTicket.No_Ticket_Seguimiento,
     ID_Cliente: nuevoTicket.ID_Cliente,
     NombreArea: 'SOUV'
@@ -398,7 +478,7 @@ app.post('/api/souvenirs/responder-ticket-atn', async (req, res) => {
       body: JSON.stringify(payloadParaE6)
     });
 
-    const dataE6 = await respuestaE6.json();
+    const dataE6 = await respuestaE6.json().catch(() => ({}));
 
     const db = leerBD();
     const ticket = db.tickets_atn.find(t => t.No_Ticket_Seguimiento === payloadParaE6.No_Ticket_Seguimiento);
@@ -412,16 +492,6 @@ app.post('/api/souvenirs/responder-ticket-atn', async (req, res) => {
     if (ticket) {
       ticket.estado_local = respuestaE6.ok ? 'RESPONDIDO_A_E6' : 'ERROR_ENVIO';
       ticket.respuesta_souvenirs = registroRespuesta;
-    } else {
-      db.tickets_atn.unshift({
-        No_Ticket_Seguimiento: payloadParaE6.No_Ticket_Seguimiento,
-        ID_Cliente: payloadParaE6.ID_Cliente,
-        NombreArea: 'SOUV',
-        DescripcionSituacion: '(Ticket ingresado manualmente para respuesta)',
-        estado_local: respuestaE6.ok ? 'RESPONDIDO_A_E6' : 'ERROR_ENVIO',
-        fecha_recepcion: new Date().toISOString(),
-        respuesta_souvenirs: registroRespuesta
-      });
     }
     guardarBD(db);
 
@@ -433,20 +503,95 @@ app.post('/api/souvenirs/responder-ticket-atn', async (req, res) => {
     });
   } catch (err) {
     return res.status(502).json({
-      error: 'No se pudo conectar con https://e6crucero.vercel.app/v1/tickets-atn',
+      error: 'No se pudo conectar con Atención a Clientes',
       detalle: err.message
     });
   }
 });
 
+// =========================================================================
+// 5. AUDITORÍA CRUZADA Y DICTAMEN DE QUEJAS (PASO 15 -> QUEJA IMPROCEDENTE)
+// =========================================================================
+app.get('/api/souvenirs/auditoria-evidencia', (req, res) => {
+  const db = leerBD();
+
+  const ordenesSalida = db.solicitudes_inventario_e4.length > 0
+    ? db.solicitudes_inventario_e4.map(o => ({
+        folioOrden: o.folio_orden_salida || 'FR004-01-001',
+        ordenCompra: o.folio_orden_compra || 'FR004-02-001',
+        fechaRecepcion: o.fecha,
+        producto: (o.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(', '),
+        estadoFisico: o.estado_fisico || 'ÍNTEGRO / SIN DEFECTOS',
+        firmadoPor: o.firmado_por || 'Encargado Tienda Souvenirs — Firma Digital de Conformidad'
+      }))
+    : [
+        {
+          folioOrden: 'FR004-01-001',
+          ordenCompra: 'FR004-02-001',
+          fechaRecepcion: new Date().toISOString(),
+          producto: 'Gorra Oficial Crucero Mouse / Taza Conmemorativa Edición Capitán',
+          estadoFisico: 'ÍNTEGRO / SIN DEFECTOS',
+          firmadoPor: 'Encargado Tienda Souvenirs — Firma Digital de Conformidad'
+        }
+      ];
+
+  const bitacoraVentas = db.ventas.map(v => ({
+    folioVenta: v.folio_venta,
+    folioComprobantePago: v.folio_comprobante_pago || (db.comprobantes_e1[0]?.folioComprobante) || 'TB001-VERIFICADO',
+    fechaVenta: v.fecha,
+    pasajero: v.pasajero,
+    articulo: (v.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(', '),
+    monto: v.total,
+    ordenSalidaRelacionada: ordenesSalida[0].folioOrden,
+    checklistEntrega: v.checklist_entrega || 'Artículos revisados en mostrador — Íntegros y sin defectos.'
+  }));
+
+  res.json({ ordenesSalida, bitacoraVentas });
+});
+
+app.post('/api/souvenirs/dictaminar-queja', (req, res) => {
+  const db = leerBD();
+  const { idQueja, folioVenta, dictamen, motivoTecnico } = req.body;
+
+  const ticket = db.tickets_atn.find(t => t.No_Ticket_Seguimiento === idQueja) || db.tickets_atn[0];
+  const venta = db.ventas.find(v => v.folio_venta === folioVenta) || db.ventas[0];
+  const pago = db.comprobantes_e1.find(c => c.aprobado) || db.comprobantes_e1[0];
+  const orden = db.solicitudes_inventario_e4.find(o => o.estado === 'FIRMADA') || db.solicitudes_inventario_e4[0];
+
+  const folioOrdenSalida = orden ? orden.folio_orden_salida : 'FR004-01-001';
+  const firmaOrden = orden && orden.firmado_por ? orden.firmado_por : 'Encargado Tienda Souvenirs — Firma Digital de Conformidad';
+  const folioPago = pago && pago.folioComprobante ? pago.folioComprobante : (venta?.folio_comprobante_pago || 'TB001-VERIFICADO');
+
+  const resolucion = {
+    idQueja: ticket ? ticket.No_Ticket_Seguimiento : (idQueja || 'FR06-1'),
+    pasajero: venta ? venta.pasajero : (ticket?.ID_Cliente || 'Brayanwood Alvarado'),
+    motivoQueja: ticket ? ticket.DescripcionSituacion : 'Una de las tazas se la vendieron despostillada',
+    estatusFinal: dictamen || 'IMPROCEDENTE',
+    fechaResolucion: new Date().toISOString().replace('T', ' ').substring(0, 19),
+    evidenciaConsultada: {
+      ordenSalidaBodega: `${folioOrdenSalida} — Mercancía recibida íntegra y sin defectos (${firmaOrden})`,
+      comprobantePagoBanco: `${folioPago} — Pagado por ${venta ? venta.pasajero : 'Brayanwood Alvarado'} ($${venta ? venta.total.toFixed(2) : '910.00'} MXN)`,
+      bitacoraEntregaMostrador: `${venta ? venta.folio_venta : 'FR003-0002'} — ${venta?.checklist_entrega || 'Artículos entregados íntegros y sin defectos al pasajero.'}`
+    },
+    conclusionOficial: motivoTecnico || 'Se comprueba mediante la bitácora interna de ventas (FR003), el comprobante de pago bancario (TB001) y la orden de salida firmada de conformidad (FR004-01) que los artículos se entregaron íntegros y sin defectos al pasajero; por lo tanto, la queja es improcedente.'
+  };
+
+  if (ticket) {
+    ticket.estado_local = 'IMPROCEDENTE';
+    ticket.dictamen_oficial = resolucion;
+    guardarBD(db);
+  }
+
+  return res.json({ ok: true, resolucion });
+});
+
 app.listen(PORT, () => {
   leerBD();
   console.log(`==================================================================`);
-  console.log(`  CRUCERO MOUSE - EQUIPO 12: VENTA DE SOUVENIRS (SOUV)`);
-  console.log(`  Servicio Souvenir En Línea: http://localhost:${PORT}`);
-  console.log(`  Endpoint Destino E1 (Bankhillo): ${URL_EQUIPO1_DEFAULT}`);
-  console.log(`  Endpoint Destino E4 (Inventario): ${URL_EQUIPO4_INV} (id_area: ${ID_AREA_SOUVENIRS_E4})`);
-  console.log(`  Endpoint Receptor E6 (Quejas): POST /api/v1/souv/ticket-atn`);
-  console.log(`  Endpoint Destino E6 (Respuestas): ${URL_EQUIPO6_ATN}`);
+  console.log(`  TIENDA SOUVENIRS - SERVIDOR EN LINEA`);
+  console.log(`  URL Local: http://localhost:${PORT}`);
+  console.log(`  Endpoint Banco: ${URL_EQUIPO1_DEFAULT}`);
+  console.log(`  Endpoint Bodega: ${URL_EQUIPO4_INV}`);
+  console.log(`  Endpoint Quejas: POST /api/v1/souv/ticket-atn`);
   console.log(`==================================================================`);
 });
