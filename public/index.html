@@ -736,6 +736,11 @@ const TARJETAS_PRUEBA_E1 = {
 
   // --- MÓDULO 3: INVENTARIO EQUIPO 4 ---
   async function cargarModuloInventarioE4() {
+    const rCat = await fetch('/api/souvenirs/e4/catalogo');
+    const dataCat = await rCat.json();
+    const lista = Array.isArray(dataCat)
+      ? dataCat
+      : (dataCat.productos || dataCat.catalogo || dataCat.data || dataCat.items || []);
     const saludEl = document.getElementById('estadoSaludE4');
     try {
       const rSalud = await fetch('/api/souvenirs/e4/salud');
@@ -801,27 +806,37 @@ const TARJETAS_PRUEBA_E1 = {
     `).join('');
   }
 
-  async function enviarSolicitudLoteE4() {
-    if (pedidoE4.length === 0) {
-      alert('Agrega al menos un producto al pedido.');
-      return;
-    }
+async function enviarSolicitudLoteE4() {
+  if (pedidoE4.length === 0) {
+    alert('Agrega al menos un producto al pedido.');
+    return;
+  }
+
+  const msg = document.getElementById('msgSolicitudE4');
+  msg.innerHTML = `<span class="badge b-warn">Enviando solicitud a bodega...</span>`;
+
+  try {
     const res = await fetch('/api/souvenirs/e4/solicitudes-lote', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ items: pedidoE4 })
     });
+
     const data = await res.json();
-    const msg = document.getElementById('msgSolicitudE4');
-    if (res.ok) {
-      msg.innerHTML = `<span class="badge b-ok">Solicitud enviada (${data.enviadas.length} producto(s))</span>`;
+
+    if (res.ok && (data.ok !== false)) {
+      const totalEnviados = Array.isArray(data.enviadas) ? data.enviadas.length : pedidoE4.length;
+      msg.innerHTML = `<div class="receipt" style="margin-top:8px;padding:10px;"><span class="badge b-ok">✓ Solicitud enviada correctamente (${totalEnviados} producto(s))</span></div>`;
       pedidoE4 = [];
       renderPedidoE4();
       cargarSolicitudesE4();
     } else {
-      msg.innerHTML = `<span class="badge b-err">${data.error || 'Error al solicitar'}</span>`;
+      msg.innerHTML = `<span class="badge b-err">${data.error || data.mensaje || 'Error al registrar la solicitud'}</span>`;
     }
+  } catch (err) {
+    msg.innerHTML = `<span class="badge b-err">Error de comunicación con el servidor local: ${err.message}</span>`;
   }
+}
 
   async function cargarSolicitudesE4() {
     try {
@@ -988,19 +1003,19 @@ async function cargarTicketsE6() {
 
     document.getElementById('contenedorEvidencia').innerHTML = `
       <div style="margin-bottom:8px;">
-        <strong>1. Orden de Salida Firmada (Recepción desde Bodega E4):</strong><br>
+        <strong>1. Orden de Salida Firmada:</strong><br>
         Folio: <code>${o.folioOrden}</code> | Producto: ${o.producto}<br>
         Estado al recibir en tienda: <span style="color:#15803d; font-weight:bold;">${o.estadoFisico}</span><br>
         Conformidad: ${o.firmadoPor}
       </div>
       <hr style="border:0; border-top:1px solid #e2e8f0; margin:8px 0;">
       <div style="margin-bottom:8px;">
-        <strong>2. Comprobante de Pago Registrado (Bankhillo E1):</strong><br>
+        <strong>2. Comprobante de Pago Registrado:</strong><br>
         Folio Comprobante: <code>${v.folioComprobantePago}</code> | Titular: ${v.pasajero} | Monto: $${v.monto.toFixed(2)} MXN
       </div>
       <hr style="border:0; border-top:1px solid #e2e8f0; margin:8px 0;">
       <div>
-        <strong>3. Bitácora Interna de Ventas (Inspección al entregar al pasajero):</strong><br>
+        <strong>3. Bitácora Interna de Ventas:</strong><br>
         Venta: <code>${v.folioVenta}</code> (${v.fechaVenta})<br>
         Registro de entrega: <span style="color:#15803d; font-weight:bold;">${v.checklistEntrega}</span>
       </div>

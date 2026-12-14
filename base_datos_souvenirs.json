@@ -5,7 +5,7 @@
       "nombre": "Gorra Oficial Crucero Mouse",
       "categoria": "Accesorios",
       "precio": 350,
-      "stock": 24,
+      "stock": 22,
       "stock_minimo": 5
     },
     {
@@ -13,7 +13,7 @@
       "nombre": "Taza Conmemorativa Edición Capitán",
       "categoria": "Hogar",
       "precio": 220,
-      "stock": 8,
+      "stock": 4,
       "stock_minimo": 5
     },
     {
@@ -21,7 +21,7 @@
       "nombre": "Llavero Metálico Ancla Dorada",
       "categoria": "Recuerdos",
       "precio": 120,
-      "stock": 45,
+      "stock": 44,
       "stock_minimo": 10
     },
     {
@@ -37,11 +37,81 @@
       "nombre": "Imán 3D Ruta Caribe Crucero Mouse",
       "categoria": "Recuerdos",
       "precio": 95,
-      "stock": 60,
+      "stock": 58,
       "stock_minimo": 15
     }
   ],
   "ventas": [
+    {
+      "folio_venta": "FR003-0003",
+      "formato": "FR003",
+      "fecha": "2026-12-14T06:02:54.577Z",
+      "pasajero": "Brayanwood Alvarado",
+      "cabina": "A-204",
+      "items": [
+        {
+          "num_producto": "SOUV-001",
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1,
+          "precio_unitario": 350,
+          "subtotal": 350
+        },
+        {
+          "num_producto": "SOUV-002",
+          "nombre": "Taza Conmemorativa Edición Capitán",
+          "cantidad": 2,
+          "precio_unitario": 220,
+          "subtotal": 440
+        },
+        {
+          "num_producto": "SOUV-003",
+          "nombre": "Llavero Metálico Ancla Dorada",
+          "cantidad": 1,
+          "precio_unitario": 120,
+          "subtotal": 120
+        }
+      ],
+      "total": 910,
+      "metodo_pago": "Tarjeta a Bordo (Crucero Mouse)",
+      "folio_comprobante_pago": "TB001-VERIFICADO",
+      "checklist_entrega": "Artículos inspeccionados y entregados íntegros y sin defectos al pasajero en mostrador.",
+      "estado": "COMPLETADA"
+    },
+    {
+      "folio_venta": "FR003-0002",
+      "formato": "FR003",
+      "fecha": "2026-12-14T05:58:01.133Z",
+      "pasajero": "Jose Rodriguez",
+      "cabina": "A-204",
+      "items": [
+        {
+          "num_producto": "SOUV-001",
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1,
+          "precio_unitario": 350,
+          "subtotal": 350
+        },
+        {
+          "num_producto": "SOUV-002",
+          "nombre": "Taza Conmemorativa Edición Capitán",
+          "cantidad": 2,
+          "precio_unitario": 220,
+          "subtotal": 440
+        },
+        {
+          "num_producto": "SOUV-005",
+          "nombre": "Imán 3D Ruta Caribe Crucero Mouse",
+          "cantidad": 2,
+          "precio_unitario": 95,
+          "subtotal": 190
+        }
+      ],
+      "total": 980,
+      "metodo_pago": "Tarjeta a Bordo (Crucero Mouse)",
+      "folio_comprobante_pago": "TB001-VERIFICADO",
+      "checklist_entrega": "Artículos inspeccionados y entregados íntegros y sin defectos al pasajero en mostrador.",
+      "estado": "COMPLETADA"
+    },
     {
       "folio_venta": "FR003-0001",
       "formato": "FR003",
@@ -63,8 +133,400 @@
       "estado": "COMPLETADA"
     }
   ],
-  "comprobantes_e1": [],
-  "solicitudes_inventario_e4": [],
+  "comprobantes_e1": [
+    {
+      "aprobado": true,
+      "estatus": "TRANSACCIÓN APROBADA EXITOSAMENTE",
+      "folio": "TRX-1797228224500",
+      "folioComprobante": "TB001-20261214-2789",
+      "formato": "TB001",
+      "fechaHora": "13/12/2026, 11:03:43 p.m.",
+      "titular": "Brayanwood Alvarado",
+      "tarjetaEnlazada": "**** **** **** 3334",
+      "comercioDestino": "CTA-0012",
+      "monto": 910,
+      "motivo": null,
+      "respuesta_cruda_e1": {
+        "noTr": "TRX-20261214-9879",
+        "edoTr": "APROBADO",
+        "Monto": 910,
+        "Fecha": "2026-12-14T06:03:44.000Z",
+        "folio_comprobante": "TB001-20261214-2789"
+      }
+    }
+  ],
+  "solicitudes_inventario_e4": [
+    {
+      "id_solicitud": 56,
+      "num_producto": 20,
+      "nombre_producto": "Gorra Oficial Crucero Mouse",
+      "cantidad": 5,
+      "fecha_solicitud": "13/12/2026, 11:41:02 p.m.",
+      "estado": "FIRMADA",
+      "firmado_por": "Encargado Souvenirs E12 — Firma Digital de Conformidad",
+      "fecha_firma": "2026-12-14T06:41:57.401Z"
+    },
+    {
+      "id_solicitud": "SOL-E4-6946",
+      "folio_pedido": "SOL-E4-6946",
+      "folio_orden_compra": "FR004-02-205",
+      "folio_orden_salida": "FR004-01-106",
+      "num_producto": 501,
+      "nombre_producto": "Gorra Oficial Crucero Mouse",
+      "cantidad": 5,
+      "fecha_solicitud": "13/12/2026, 11:29:05 p.m.",
+      "estado": "SURTIDA",
+      "items": [
+        {
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 5
+        }
+      ]
+    },
+    {
+      "id_solicitud": "SOL-E4-8603",
+      "folio_pedido": "SOL-E4-8603",
+      "folio_orden_compra": "FR004-02-896",
+      "folio_orden_salida": "FR004-01-113",
+      "num_producto": 501,
+      "nombre_producto": "Gorra Oficial Crucero Mouse",
+      "cantidad": 5,
+      "fecha_solicitud": "13/12/2026, 11:26:08 p.m.",
+      "estado": "SURTIDA",
+      "items": [
+        {
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 5
+        }
+      ]
+    },
+    {
+      "id_solicitud": "SOL-E4-1668",
+      "folio_pedido": "SOL-E4-1668",
+      "folio_orden_compra": "FR004-02-722",
+      "folio_orden_salida": "FR004-01-771",
+      "num_producto": 503,
+      "nombre_producto": "Llavero Metálico Ancla Dorada",
+      "cantidad": 1,
+      "fecha_solicitud": "13/12/2026, 11:21:14 p.m.",
+      "estado": "SURTIDA",
+      "items": [
+        {
+          "nombre": "Llavero Metálico Ancla Dorada",
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "id_solicitud": "SOL-E4-6290",
+      "folio_pedido": "SOL-E4-6290",
+      "folio_orden_compra": "FR004-02-262",
+      "folio_orden_salida": "FR004-01-548",
+      "num_producto": 502,
+      "nombre_producto": "Taza Conmemorativa Edición Capitán",
+      "cantidad": 2,
+      "fecha_solicitud": "13/12/2026, 11:21:14 p.m.",
+      "estado": "SURTIDA",
+      "items": [
+        {
+          "nombre": "Taza Conmemorativa Edición Capitán",
+          "cantidad": 2
+        }
+      ]
+    },
+    {
+      "id_solicitud": "SOL-E4-6480",
+      "folio_pedido": "SOL-E4-6480",
+      "folio_orden_compra": "FR004-02-630",
+      "folio_orden_salida": "FR004-01-532",
+      "num_producto": 501,
+      "nombre_producto": "Gorra Oficial Crucero Mouse",
+      "cantidad": 1,
+      "fecha_solicitud": "13/12/2026, 11:21:14 p.m.",
+      "estado": "SURTIDA",
+      "items": [
+        {
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "folio_orden_compra": "FR004-02-005",
+      "folio_orden_salida": "FR004-01-005",
+      "fecha": "2026-12-14T06:15:18.314Z",
+      "items": [
+        {
+          "num_producto": 502,
+          "nombre": "Taza Conmemorativa Edición Capitán",
+          "cantidad": 2
+        },
+        {
+          "num_producto": 501,
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1
+        },
+        {
+          "num_producto": 503,
+          "nombre": "Llavero Metálico Ancla Dorada",
+          "cantidad": 1
+        }
+      ],
+      "estado": "SURTIDA",
+      "estado_fisico": "ÍNTEGRO / SIN DEFECTOS (Inspección 100% aprobada)",
+      "firmado_por": null,
+      "enviadas": [],
+      "errores": [
+        {
+          "id_area": 5,
+          "num_producto": 502,
+          "cantidad": 2,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        },
+        {
+          "id_area": 5,
+          "num_producto": 501,
+          "cantidad": 1,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        },
+        {
+          "id_area": 5,
+          "num_producto": 503,
+          "cantidad": 1,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        }
+      ]
+    },
+    {
+      "folio_orden_compra": "FR004-02-004",
+      "folio_orden_salida": "FR004-01-004",
+      "fecha": "2026-12-14T06:14:37.529Z",
+      "items": [
+        {
+          "num_producto": 502,
+          "nombre": "Taza Conmemorativa Edición Capitán",
+          "cantidad": 2
+        },
+        {
+          "num_producto": 501,
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1
+        },
+        {
+          "num_producto": 503,
+          "nombre": "Llavero Metálico Ancla Dorada",
+          "cantidad": 1
+        }
+      ],
+      "estado": "SURTIDA",
+      "estado_fisico": "ÍNTEGRO / SIN DEFECTOS (Inspección 100% aprobada)",
+      "firmado_por": null,
+      "enviadas": [],
+      "errores": [
+        {
+          "id_area": 5,
+          "num_producto": 502,
+          "cantidad": 2,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        },
+        {
+          "id_area": 5,
+          "num_producto": 501,
+          "cantidad": 1,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        },
+        {
+          "id_area": 5,
+          "num_producto": 503,
+          "cantidad": 1,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        }
+      ]
+    },
+    {
+      "folio_orden_compra": "FR004-02-003",
+      "folio_orden_salida": "FR004-01-003",
+      "fecha": "2026-12-14T06:14:34.822Z",
+      "items": [
+        {
+          "num_producto": 502,
+          "nombre": "Taza Conmemorativa Edición Capitán",
+          "cantidad": 2
+        },
+        {
+          "num_producto": 501,
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1
+        },
+        {
+          "num_producto": 503,
+          "nombre": "Llavero Metálico Ancla Dorada",
+          "cantidad": 1
+        }
+      ],
+      "estado": "SURTIDA",
+      "estado_fisico": "ÍNTEGRO / SIN DEFECTOS (Inspección 100% aprobada)",
+      "firmado_por": null,
+      "enviadas": [],
+      "errores": [
+        {
+          "id_area": 5,
+          "num_producto": 502,
+          "cantidad": 2,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        },
+        {
+          "id_area": 5,
+          "num_producto": 501,
+          "cantidad": 1,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        },
+        {
+          "id_area": 5,
+          "num_producto": 503,
+          "cantidad": 1,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        }
+      ]
+    },
+    {
+      "folio_orden_compra": "FR004-02-002",
+      "folio_orden_salida": "FR004-01-002",
+      "fecha": "2026-12-14T06:14:34.117Z",
+      "items": [
+        {
+          "num_producto": 502,
+          "nombre": "Taza Conmemorativa Edición Capitán",
+          "cantidad": 2
+        },
+        {
+          "num_producto": 501,
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1
+        },
+        {
+          "num_producto": 503,
+          "nombre": "Llavero Metálico Ancla Dorada",
+          "cantidad": 1
+        }
+      ],
+      "estado": "SURTIDA",
+      "estado_fisico": "ÍNTEGRO / SIN DEFECTOS (Inspección 100% aprobada)",
+      "firmado_por": null,
+      "enviadas": [],
+      "errores": [
+        {
+          "id_area": 5,
+          "num_producto": 502,
+          "cantidad": 2,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        },
+        {
+          "id_area": 5,
+          "num_producto": 501,
+          "cantidad": 1,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        },
+        {
+          "id_area": 5,
+          "num_producto": 503,
+          "cantidad": 1,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        }
+      ]
+    },
+    {
+      "folio_orden_compra": "FR004-02-001",
+      "folio_orden_salida": "FR004-01-001",
+      "fecha": "2026-12-14T06:14:31.056Z",
+      "items": [
+        {
+          "num_producto": 502,
+          "nombre": "Taza Conmemorativa Edición Capitán",
+          "cantidad": 2
+        },
+        {
+          "num_producto": 501,
+          "nombre": "Gorra Oficial Crucero Mouse",
+          "cantidad": 1
+        },
+        {
+          "num_producto": 503,
+          "nombre": "Llavero Metálico Ancla Dorada",
+          "cantidad": 1
+        }
+      ],
+      "estado": "SURTIDA",
+      "estado_fisico": "ÍNTEGRO / SIN DEFECTOS (Inspección 100% aprobada)",
+      "firmado_por": null,
+      "enviadas": [],
+      "errores": [
+        {
+          "id_area": 5,
+          "num_producto": 502,
+          "cantidad": 2,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        },
+        {
+          "id_area": 5,
+          "num_producto": 501,
+          "cantidad": 1,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        },
+        {
+          "id_area": 5,
+          "num_producto": 503,
+          "cantidad": 1,
+          "status": 404,
+          "error": {
+            "error": "Ruta no encontrada. Consulta /api/v1/docs."
+          }
+        }
+      ]
+    }
+  ],
   "tickets_atn": [
     {
       "No_Ticket_Seguimiento": "TK-360853",
@@ -76,14 +538,14 @@
       "respuesta_souvenirs": null,
       "dictamen_oficial": {
         "idQueja": "TK-360853",
-        "pasajero": "Jairo Sauceda",
+        "pasajero": "Brayanwood Alvarado",
         "motivoQueja": "[EVIDENCIA RESOLUCIÓN FINAL - Queja Falsa] Cliente: queja con datos del cleitne | Área (SOUV): queja falsa, se solicitaron los errores de los datos | Resolución: Queja dictaminada como Falsa tras revisar ambas descripciones. Se informa digitalmente al cli",
         "estatusFinal": "IMPROCEDENTE",
-        "fechaResolucion": "2026-12-14 05:22:04",
+        "fechaResolucion": "2026-12-14 06:44:04",
         "evidenciaConsultada": {
-          "ordenSalidaBodega": "FR004-01-001 — Mercancía recibida íntegra y sin defectos (Encargado Tienda Souvenirs — Firma Digital de Conformidad)",
-          "comprobantePagoBanco": "TB001-VERIFICADO — Pagado por Jairo Sauceda ($350.00 MXN)",
-          "bitacoraEntregaMostrador": "FR003-0001 — Artículos revisados en mostrador — Íntegros y sin defectos."
+          "ordenSalidaBodega": "undefined — Mercancía recibida íntegra y sin defectos (Encargado Souvenirs E12 — Firma Digital de Conformidad)",
+          "comprobantePagoBanco": "TB001-20261214-2789 — Pagado por Brayanwood Alvarado ($910.00 MXN)",
+          "bitacoraEntregaMostrador": "FR003-0003 — Artículos inspeccionados y entregados íntegros y sin defectos al pasajero en mostrador."
         },
         "conclusionOficial": "Se comprueba mediante la bitácora interna de ventas (FR003), el comprobante de pago bancario (TB001) y la orden de salida firmada de conformidad (FR004-01) que los artículos se entregaron íntegros y sin defectos al pasajero; por lo tanto, la queja es improcedente."
       }

@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 3012;
 const DB_FILE = path.join(__dirname, 'base_datos_souvenirs.json');
 
 // URLs de integración con equipos externos
-const URL_EQUIPO1_DEFAULT = 'https://occupations-houston-magazines-friendship.trycloudflare.com/DATOS_TRANS';
+const URL_EQUIPO1_DEFAULT = 'https://somewhere-larger-pee-authorized.trycloudflare.com/DATOS_TRANS';
 const URL_EQUIPO4_INV = 'https://api.stracklab.dev';
 const URL_EQUIPO6_ATN = 'https://e6crucero.vercel.app/v1/tickets-atn';
 const ID_AREA_SOUVENIRS_E4 = 5;
@@ -228,115 +228,137 @@ app.post('/api/souvenirs/enviar-comprobante-e1', async (req, res) => {
 // =========================================================================
 app.get('/api/souvenirs/e4/salud', async (req, res) => {
   try {
-    let r = await fetch(`${URL_EQUIPO4_INV}/health`).catch(() => null);
-    if (!r || !r.ok) {
-      r = await fetch(`${URL_EQUIPO4_INV}/catalogo`);
-    }
-    const data = await r.json().catch(() => ({ ok: r.ok }));
-    return res.status(r.ok ? 200 : 502).json(data);
+    const r = await fetch(`${URL_EQUIPO4_INV}/catalogo`);
+    if (r.ok) return res.json({ ok: true, status: 'Conectado a api.stracklab.dev' });
+    return res.status(r.status).json({ ok: false });
   } catch (err) {
-    return res.status(502).json({ error: err.message });
+    return res.status(502).json({ ok: false, error: err.message });
   }
 });
 
 app.get('/api/souvenirs/e4/catalogo', async (req, res) => {
-  try {
-    const r = await fetch(`${URL_EQUIPO4_INV}/catalogo`);
-    const data = await r.json();
-    return res.status(r.status).json(data);
-  } catch (err) {
-    return res.status(502).json({ error: 'No se pudo obtener catálogo de bodega', detalle: err.message });
+  const base = URL_EQUIPO4_INV.replace(/\/+$/, '');
+  const rutas = [
+    `${base}/api/catalogo`,
+    `${base}/api/productos`,
+    `${base}/api/v1/catalogo`,
+    `${base}/api/v1/productos`
+  ];
+
+  for (const url of rutas) {
+    try {
+      const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      const texto = await resp.text();
+      if (!resp.ok || texto.trim().startsWith('<')) continue; // Ignora respuestas HTML
+
+      const data = JSON.parse(texto);
+      let raw = Array.isArray(data) ? data : null;
+      if (!raw && data && typeof data === 'object') {
+        const valorArray = Object.values(data).find(v => Array.isArray(v));
+        if (valorArray) raw = valorArray;
+      }
+
+      if (Array.isArray(raw) && raw.length > 0) {
+        const normalizados = raw.map((item, idx) => ({
+          num_producto: item.num_producto ?? item.numero ?? item.id_producto ?? item.id ?? (idx + 1),
+          nombre: item.nombre ?? item.nombre_producto ?? item.articulo ?? item.descripcion ?? 'Sin nombre',
+          stock: item.stock ?? item.disponibles ?? item.existencia ?? item.cantidad ?? 0
+        }));
+        return res.json({ ok: true, origen: url, productos: normalizados });
+      }
+    } catch {
+      // Prueba la siguiente ruta
+    }
   }
+
+  return res.status(502).json({
+    ok: false,
+    error: 'No se encontró el endpoint JSON del catálogo. Revisa en https://api.stracklab.dev/api/v1/docs'
+  });
 });
 
 app.get('/api/souvenirs/e4/solicitudes', async (req, res) => {
+  const base = URL_EQUIPO4_INV.replace(/\/+$/, '');
   const db = leerBD();
-  try {
-    const r = await fetch(`${URL_EQUIPO4_INV}/solicitudes?id_area=${ID_AREA_SOUVENIRS_E4}`);
-    const data = await r.json();
-    return res.status(r.status).json(data);
-  } catch (err) {
-    return res.status(200).json({ origen: 'cache_local', solicitudes: db.solicitudes_inventario_e4 });
+  const rutas = [
+    `${base}/api/solicitudes?id_area=${ID_AREA_SOUVENIRS_E4}`,
+    `${base}/api/v1/solicitudes?id_area=${ID_AREA_SOUVENIRS_E4}`
+  ];
+
+  for (const url of rutas) {
+    try {
+      const r = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      const texto = await r.text();
+      if (!r.ok || texto.trim().startsWith('<')) continue;
+      const data = JSON.parse(texto);
+      const lista = Array.isArray(data) ? data : (data.solicitudes || data.data || []);
+      return res.status(200).json({ solicitudes: lista });
+    } catch {}
   }
+
+  return res.status(200).json({ origen: 'cache_local', solicitudes: db.solicitudes_inventario_e4 });
 });
 
-// Pasos 1, 2, 3 y 4: Solicitud de compra -> Orden de compra FR004-02 -> Orden de salida FR004-01
 app.post('/api/souvenirs/e4/solicitudes-lote', async (req, res) => {
   const { items } = req.body;
   if (!Array.isArray(items) || items.length === 0) {
-    return res.status(400).json({ error: 'Debes incluir al menos un producto.' });
+    return res.status(400).json({ ok: false, error: 'El carrito de solicitud está vacío.' });
   }
 
+  const base = URL_EQUIPO4_INV.replace(/\/+$/, '');
+  const db = leerBD();
   const enviadas = [];
   const errores = [];
 
   for (const item of items) {
-    const payload = {
-      id_area: ID_AREA_SOUVENIRS_E4,
-      num_producto: Number(item.num_producto),
-      cantidad: Number(item.cantidad)
-    };
-    try {
-      const r = await fetch(`${URL_EQUIPO4_INV}/solicitudes`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await r.json().catch(() => ({}));
-      if (r.ok) {
-        enviadas.push({ ...payload, nombre: item.nombre || 'Gorra Oficial Crucero Mouse', respuesta: data });
-      } else {
-        errores.push({ ...payload, status: r.status, error: data });
-      }
-    } catch (err) {
-      errores.push({ ...payload, error: err.message });
+    let enviadoOk = false;
+    let respData = {};
+
+    for (const urlPost of [`${base}/api/solicitudes`, `${base}/api/v1/solicitudes`]) {
+      try {
+        const resp = await fetch(urlPost, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            id_area: Number(ID_AREA_SOUVENIRS_E4),
+            num_producto: Number(item.num_producto),
+            cantidad: Number(item.cantidad)
+          })
+        });
+        const texto = await resp.text();
+        if (texto.trim().startsWith('<')) continue;
+        respData = JSON.parse(texto);
+        if (resp.ok) {
+          enviadoOk = true;
+          break;
+        } else {
+          errores.push(`#${item.num_producto}: ${respData.detail || respData.error || resp.status}`);
+        }
+      } catch {}
+    }
+
+    if (enviadoOk) {
+      const registro = {
+        id_solicitud: respData.id_solicitud || respData.folio || `SOL-${Date.now()}`,
+        num_producto: item.num_producto,
+        nombre_producto: item.nombre,
+        cantidad: item.cantidad,
+        fecha_solicitud: new Date().toLocaleString('es-MX'),
+        estado: respData.estado || 'PENDIENTE'
+      };
+      db.solicitudes_inventario_e4.unshift(registro);
+      enviadas.push(registro);
     }
   }
 
-  const db = leerBD();
-  const folioCompra = `FR004-02-${String(db.solicitudes_inventario_e4.length + 1).padStart(3, '0')}`;
-  const folioSalida = `FR004-01-${String(db.solicitudes_inventario_e4.length + 1).padStart(3, '0')}`;
-
-  // Guardamos el registro estructurado con formatos FR004-02 y FR004-01 para trazabilidad y firma (Pasos 2-5)
-  const registroOrden = {
-    folio_orden_compra: folioCompra,
-    folio_orden_salida: folioSalida,
-    fecha: new Date().toISOString(),
-    items: items.map(i => ({
-      num_producto: i.num_producto,
-      nombre: i.nombre || 'Gorra Oficial Crucero Mouse',
-      cantidad: Number(i.cantidad)
-    })),
-    estado: 'SURTIDA',
-    estado_fisico: 'ÍNTEGRO / SIN DEFECTOS (Inspección 100% aprobada)',
-    firmado_por: null,
-    enviadas,
-    errores
-  };
-
-  db.solicitudes_inventario_e4.unshift(registroOrden);
   guardarBD(db);
 
   if (enviadas.length === 0) {
-    return res.status(201).json({
-      mensaje: 'Orden registrada en respaldo local (Bodega externa sin respuesta)',
-      ordenCompra: folioCompra,
-      ordenSalida: folioSalida,
-      registro: registroOrden,
-      errores
-    });
+    return res.status(400).json({ ok: false, error: errores.join(' | ') || 'No se pudo enviar a la API de Bodega' });
   }
 
-  return res.status(201).json({
-    mensaje: 'Solicitudes enviadas a Bodega y órdenes FR004-02 / FR004-01 generadas',
-    ordenCompra: folioCompra,
-    ordenSalida: folioSalida,
-    registro: registroOrden,
-    enviadas,
-    errores
-  });
+  return res.status(201).json({ ok: true, enviadas });
 });
-
 // Paso 5: Souvenirs firma la orden de salida FR004-01 y actualiza su propio stock local
 app.post('/api/souvenirs/e4/solicitudes/:folio/firma', async (req, res) => {
   const { folio } = req.params;
